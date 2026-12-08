@@ -55,6 +55,15 @@
   .rule { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-lg); padding: 18px; }
   .rule b { display: block; margin-bottom: 4px; }
   .rule span { color: var(--muted); font-size: 14px; }
+  .get { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 28px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px; background: var(--accent); color: #fff;
+    text-decoration: none; font-weight: 600; font-size: 15px; padding: 11px 18px; border-radius: var(--r-md);
+    transition: filter 120ms cubic-bezier(.33,1,.68,1);
+  }
+  .btn:hover { filter: brightness(1.12); }
+  .btn svg { width: 18px; height: 18px; }
+  .get small { color: var(--dim); font-size: 13px; }
   footer { color: var(--dim); font-size: 13px; padding: 56px 0 40px; }
   @media (prefers-reduced-motion: reduce) { .app { transition: none; } .app:hover { transform: none; } }
 </style>
@@ -65,6 +74,10 @@
     <div class="brand"><img src="img/nova.png" alt=""><span>NOVA</span></div>
     <h1>Utilidades para Windows y Android, concebidas como un solo sistema.</h1>
     <p class="lead">NOVA reúne aplicaciones de propósito preciso para contraseñas, cámaras, audio y red. Todas comparten un mismo lenguaje visual y se instalan, actualizan y abren desde un único gestor.</p>
+    <div class="get">
+      <a class="btn" href="https://github.com/novautility/novautility.github.io/releases/latest/download/NOVA-Instalador.exe" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>Descargar NOVA para Windows</a>
+      <small>Windows 10 y 11 · 12 MB · sin permisos de administrador</small>
+    </div>
   </header>
 
   <main>
