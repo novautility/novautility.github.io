@@ -2,7 +2,7 @@
 # Requiere que Diego haya creado la organizacion gratuita «novautility» en GitHub
 # (https://github.com/account/organizations/new?plan=free). Necesita GitHub CLI con sesion.
 #   powershell -ExecutionPolicy Bypass -File publicar_web.ps1
-$ErrorActionPreference = 'Stop'
+$ErrorActionPreference = 'Continue'  # PS 5.1: con Stop, el stderr de gh/git corta el script
 $gh = 'C:\Program Files\GitHub CLI\gh.exe'
 $org = 'novautility'
 $repo = "$org/$org.github.io"
@@ -15,6 +15,7 @@ try {
     git remote remove nueva 2>$null
     git remote add nueva "https://github.com/$repo.git"
     git push -u nueva HEAD:main --force
+    if ($LASTEXITCODE) { throw "No se pudo subir la web." }
     # Pages desde main (si ya estaba, GitHub responde 409 y se ignora).
     & $gh api -X POST "repos/$repo/pages" -f 'source[branch]=main' -f 'source[path]=/' 2>$null | Out-Null
     git remote set-url origin "https://github.com/$repo.git"
