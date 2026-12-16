@@ -1,0 +1,110 @@
+# Paginas de cada app y su politica de privacidad: <app>/index.html y <app>/privacidad/index.html.
+# Al agregar una app o cambiar con quien habla: editar APPS y correr  python generar.py
+# Solo hechos comprobados en el codigo. Sin nombres de personas, correos ni marcas de camaras.
+import html
+from pathlib import Path
+
+FECHA = '16 de diciembre de 2026'
+AQUI = Path(__file__).parent
+CONTACTO = 'https://github.com/novautility/novautility.github.io/issues'
+
+GOOGLE = [
+    ('Qué pide a tu cuenta de Google', [
+        'Solo si decides conectarla. {n} recibe tu correo y tu perfil básico (nombre y foto) para mostrar qué cuenta está conectada, '
+        'y acceso a una carpeta privada que {n} crea en tu propio Google Drive.',
+        '{n} no puede ver, cambiar ni borrar tus otros archivos de Drive.',
+    ]),
+    ('Para qué lo usa', [
+        'Para guardar y recuperar un único archivo cifrado: {archivo}. Se cifra en tu equipo antes de subir, así que Google guarda el '
+        'archivo pero no puede leerlo.',
+        'El uso y la transferencia de la información recibida de las API de Google cumplen la '
+        '<a href="https://developers.google.com/terms/api-services-user-data-policy">Política de Datos del Usuario de los Servicios de '
+        'las API de Google</a>, incluidos los requisitos de uso limitado. Esa información no se vende, no se usa para publicidad ni para '
+        'entrenar modelos, y ninguna persona de NOVA tiene acceso a ella.',
+    ]),
+    ('Cómo borrar tus datos', [
+        'En {n} puedes desconectar tu cuenta cuando quieras. Para borrar la copia: en la web de Google Drive, Configuración, '
+        'Administrar aplicaciones, {n}, «Borrar los datos ocultos de la aplicación». Para quitar el permiso: '
+        '<a href="https://myaccount.google.com/connections">conexiones de tu cuenta de Google</a>.',
+        'Los datos del equipo se borran al desinstalar la app o al borrar sus datos.',
+    ]),
+]
+
+APPS = {
+    'nova': dict(n='NOVA', c='#7C5CFF', d='Windows', que='El gestor de la suite: instala cada aplicación, la mantiene al día y la abre.', p=[
+        ('Qué guarda', ['Sus ajustes y la llave de descarga, solo en tu PC. La llave se guarda cifrada.']),
+        ('Con quién se comunica', ['Con GitHub, para consultar las versiones disponibles y descargar las aplicaciones. No envía información sobre ti ni sobre tu PC.'])]),
+    'keybit': dict(n='Keybit', c='#F2F2F2', d='Windows · Android', que='Gestor de contraseñas. Guarda tus cuentas cifradas en tu equipo, las sincroniza entre el PC y el celular con tu propio Google Drive y las completa en Android.', p=[
+        ('Qué guarda', ['Tus cuentas, contraseñas y notas, en una bóveda cifrada dentro de tu equipo. Tu contraseña maestra no se guarda ni se envía: si la olvidas, nadie puede recuperarla.']),
+        ('Autocompletado en Android', ['Si lo activas, Keybit lee los campos de la pantalla de inicio de sesión solo para reconocer dónde va el usuario y la contraseña. Esa lectura no se guarda ni sale del celular.']),
+        *GOOGLE,
+        ('Con quién se comunica', ['Solo con Google, y solo si conectas tu cuenta.'])], archivo='tu bóveda'),
+    'kameo': dict(n='Kameo', c='#075FE5', d='Windows · Android', que='El celular como cámara web y micrófono del PC, conectado por USB.', p=[
+        ('Qué guarda', ['Solo sus ajustes y un registro técnico, en tu PC.']),
+        ('Cámara y micrófono', ['La imagen y el sonido pasan del celular al PC por el cable USB. Kameo no los envía por internet.']),
+        ('Con quién se comunica', ['Con nadie. Kameo no usa internet.'])]),
+    'sonora': dict(n='Sonora', c='#01BC68', d='Windows', que='Control del audio de Windows: dispositivos de entrada y salida, volumen por aplicación y nivel visible en la barra de tareas.', p=[
+        ('Qué guarda', ['Solo sus ajustes, un registro técnico y la última prueba de micrófono que hagas, en tu PC.']),
+        ('Con quién se comunica', ['Con nadie. Sonora no usa internet.'])]),
+    'warden': dict(n='Warden', c='#E0A82E', d='Windows · Android', que='Cámaras de seguridad de distintos fabricantes, reunidas en una sola pantalla.', p=[
+        ('Qué guarda', ['Sus ajustes, y las fotos y grabaciones que tú hagas, en tu propio equipo. Las claves de las cámaras se guardan cifradas.']),
+        ('Con quién se comunica', ['Con tus cámaras, directamente o mediante el servicio de cada fabricante, que tiene su propia política de privacidad. NOVA no recibe el video, el sonido ni las claves.'])]),
+    'piggy': dict(n='Piggy', c='#46BF8D', d='Android', que='Registro de gastos y seguimiento de tarjetas de crédito: ciclos de facturación, fechas de pago y recordatorios. Puede guardar una copia de respaldo cifrada en tu propio Google Drive.', p=[
+        ('Qué guarda', ['Tus movimientos, tarjetas, recordatorios y fotos, cifrados y solo en tu celular.']),
+        *GOOGLE,
+        ('Con quién se comunica', ['Con Google, solo si conectas tu cuenta. Las fotos que agregas a tus movimientos no se suben.', 'Con el Banco Central de Reserva del Perú, para consultar el tipo de cambio público. En esa consulta no va ningún dato tuyo.'])], archivo='la copia de respaldo de tus movimientos'),
+    'sentinel': dict(n='Sentinel', c='#E8833A', d='Android', dev=True, que='Audio en vivo entre dos celulares, a cualquier distancia.', p=[
+        ('Estado', ['Sentinel está en desarrollo y todavía no se distribuye. Su política completa se publicará aquí antes de la primera versión.'])]),
+    'netcom': dict(n='Netcom', c='#14B8A6', d='Windows', dev=True, que='La red de casa a la vista: dispositivos conectados, consumo por equipo y control del router.', p=[
+        ('Estado', ['Netcom está en desarrollo y todavía no se distribuye. Su política completa se publicará aquí antes de la primera versión.'])]),
+}
+
+CSS = '''
+  :root { --bg:#161616; --surface:#1F1F1F; --border:#2E2E2E; --text:#ECECEC; --muted:#A3A8B0; }
+  * { box-sizing: border-box; } html { color-scheme: dark; }
+  body { margin:0; background:var(--bg); color:var(--text); font:16px/1.6 "Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,Roboto,sans-serif; }
+  .wrap { max-width:680px; margin:0 auto; padding:48px 24px 40px; }
+  .brand { display:flex; align-items:center; gap:14px; } .brand img { width:48px; height:48px; border-radius:22%; }
+  h1 { font-size:26px; line-height:1.2; margin:0; } .where,footer { color:var(--muted); font-size:14px; }
+  h2 { font-size:17px; margin:32px 0 6px; } p { margin:0 0 10px; color:var(--muted); } .lead { color:var(--text); font-size:18px; margin:28px 0 20px; }
+  a { color:var(--a); } footer { margin-top:48px; padding-top:18px; border-top:1px solid var(--border); }
+'''
+
+def pagina(id, a, titulo, sub, cuerpo, ruta):
+    raiz = '../' * (ruta.count('/') + 1)
+    destino = AQUI / ruta / 'index.html'
+    destino.parent.mkdir(parents=True, exist_ok=True)
+    destino.write_text(f'''<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{titulo}</title>
+<meta name="description" content="{html.escape(a['que'])}">
+<link rel="icon" href="{raiz}img/{id}.png">
+<style>{CSS}</style>
+</head>
+<body style="--a:{a['c']}">
+<div class="wrap">
+  <header class="brand"><img src="{raiz}img/{id}.png" alt=""><div><h1>{titulo}</h1><span class="where">{sub}</span></div></header>
+  <main>
+{cuerpo}
+  </main>
+  <footer><a href="{raiz}">NOVA Utility Suite</a></footer>
+</div>
+</body>
+</html>
+''', encoding='utf8', newline='\n')
+
+for id, a in APPS.items():
+    f = lambda t: t.replace('{n}', a['n']).replace('{archivo}', a.get('archivo', ''))
+    dev = ' · En desarrollo' if a.get('dev') else ''
+    pagina(id, a, a['n'], a['d'] + dev, f'''    <p class="lead">{a['que']}</p>
+    <p>{a['n']} es parte de NOVA Utility Suite. No tiene registro, publicidad ni seguimiento.</p>
+    <p><a href="privacidad/">Política de privacidad</a></p>''', id)
+    partes = '\n'.join(f'    <h2>{f(t)}</h2>\n' + '\n'.join(f'    <p>{f(x)}</p>' for x in ps) for t, ps in a['p'])
+    pagina(id, a, f"Privacidad de {a['n']}", f'Vigente desde el {FECHA}', f'''    <p class="lead">NOVA no tiene servidores propios y no recibe tus datos.</p>
+{partes}
+    <h2>Cambios y contacto</h2>
+    <p>Si esta política cambia, la versión nueva se publica en esta página con su fecha. Consultas: <a href="{CONTACTO}">página de NOVA en GitHub</a> (es pública: no escribas ahí datos personales).</p>
+    <p><a href="../">Acerca de {a['n']}</a></p>''', f'{id}/privacidad')
