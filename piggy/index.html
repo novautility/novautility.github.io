@@ -10,22 +10,67 @@
   :root { --bg:#161616; --surface:#1F1F1F; --border:#2E2E2E; --text:#ECECEC; --muted:#A3A8B0; }
   * { box-sizing: border-box; } html { color-scheme: dark; }
   body { margin:0; background:var(--bg); color:var(--text); font:16px/1.6 "Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,Roboto,sans-serif; }
-  .wrap { max-width:680px; margin:0 auto; padding:48px 24px 40px; }
-  .brand { display:flex; align-items:center; gap:14px; } .brand img { width:48px; height:48px; border-radius:22%; }
-  h1 { font-size:26px; line-height:1.2; margin:0; } .where,footer { color:var(--muted); font-size:14px; }
-  h2 { font-size:17px; margin:32px 0 6px; } p { margin:0 0 10px; color:var(--muted); } .lead { color:var(--text); font-size:18px; margin:28px 0 20px; }
-  a { color:var(--a); } footer { margin-top:48px; padding-top:18px; border-top:1px solid var(--border); }
+  .wrap { max-width:880px; margin:0 auto; padding:32px 24px 40px; } main > p, main > ol, .lead { max-width:68ch; }
+  .back { display:inline-block; margin-bottom:32px; font-size:14px; color:var(--muted); text-decoration:none; } .back:hover { color:var(--text); }
+  .brand { display:flex; align-items:center; gap:16px; } .brand img { width:56px; height:56px; border-radius:22%; }
+  h1 { font-size:30px; line-height:1.2; margin:0; } .where,footer { color:var(--muted); font-size:14px; }
+  h2 { font-size:20px; margin:44px 0 12px; } p { margin:0 0 10px; color:var(--muted); } .lead { color:var(--text); font-size:19px; margin:28px 0 20px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr)); gap:14px; }
+  .card { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:18px; }
+  .card h3 { font-size:16px; margin:0 0 4px; } .card p { margin:0; font-size:15px; }
+  ol { margin:0; padding:0; list-style:none; counter-reset:n; }
+  ol li { counter-increment:n; position:relative; padding:4px 0 14px 44px; color:var(--muted); }
+  ol li::before { content:counter(n); position:absolute; left:0; top:2px; width:28px; height:28px; border-radius:50%; border:1px solid var(--a); color:var(--text); font-size:14px; font-weight:600; display:grid; place-items:center; }
+  details { background:var(--surface); border:1px solid var(--border); border-radius:10px; margin-bottom:10px; }
+  summary { cursor:pointer; padding:14px 18px; font-weight:600; } details p { padding:0 18px 16px; margin:0; }
+  figure { margin:32px 0 0; } figure img { display:block; width:100%; height:auto; border:1px solid var(--border); border-radius:10px; } figcaption { color:var(--muted); font-size:14px; margin-top:8px; }
+  .need { margin:0; padding-left:20px; color:var(--muted); } .note { border:1px solid var(--border); border-radius:10px; padding:14px 18px; color:var(--text); }
+  a { color:var(--a); } :focus-visible { outline:2px solid var(--a); outline-offset:2px; }
+  footer { margin-top:48px; padding-top:18px; border-top:1px solid var(--border); display:flex; gap:20px; flex-wrap:wrap; }
 </style>
 </head>
 <body style="--a:#46BF8D">
 <div class="wrap">
+  <a class="back" href="../">← Todas las aplicaciones</a>
   <header class="brand"><img src="../img/piggy.png" alt=""><div><h1>Piggy</h1><span class="where">Android</span></div></header>
   <main>
-    <p class="lead">Registro de gastos y seguimiento de tarjetas de crédito: ciclos de facturación, fechas de pago y recordatorios. Puede guardar una copia de respaldo cifrada en tu propio Google Drive.</p>
-    <p>Piggy es parte de NOVA Utility Suite. No tiene registro, publicidad ni seguimiento.</p>
-    <p><a href="privacidad/">Política de privacidad</a></p>
+    <p class="lead">Anota tus gastos en segundos y sabe cuánto debes pagar en cada tarjeta, y cuándo. Piggy entiende los ciclos de facturación y te avisa antes de cada vencimiento.</p>
+    <h2>Qué puedes hacer</h2>
+    <div class="grid">
+      <div class="card"><h3>Anotar gastos e ingresos</h3><p>Eliges una categoría, escribes el monto y listo. Si repites un comentario, Piggy lo sugiere.</p></div>
+      <div class="card"><h3>Entender tus tarjetas</h3><p>Cada compra cae en el ciclo que le toca. Ves la deuda, lo disponible, el día de cierre y el día de pago.</p></div>
+      <div class="card"><h3>Saber con qué tarjeta comprar</h3><p>Piggy indica cuál te conviene usar hoy según sus fechas.</p></div>
+      <div class="card"><h3>Recibir avisos</h3><p>Te recuerda cada pago desde unos días antes, a la hora que elijas, aunque la aplicación esté cerrada.</p></div>
+      <div class="card"><h3>Automatizar lo habitual</h3><p>El alquiler, un servicio o una suscripción se anotan solos en su fecha.</p></div>
+      <div class="card"><h3>Manejar soles y dólares</h3><p>Usa el tipo de cambio público del Banco Central de Reserva del Perú.</p></div>
+    </div>
+    <h2>Cómo funciona</h2>
+    <ol>
+      <li>Registras la tarjeta con su línea, su día de cierre y su día de pago.</li>
+      <li>Al anotar una compra, Piggy calcula en qué estado de cuenta entrará.</li>
+      <li>Suma lo que corresponde pagar y programa los avisos.</li>
+      <li>Cuando anotas el pago, las compras cubiertas pasan a Pagado.</li>
+    </ol>
+    <h2>Primeros pasos</h2>
+    <ol>
+      <li>Crea tus cuentas, por ejemplo Efectivo y Banco.</li>
+      <li>Agrega tus tarjetas de crédito con sus fechas.</li>
+      <li>Anota tu primer gasto.</li>
+      <li>Permite las notificaciones para recibir los avisos.</li>
+      <li>En Copia de respaldo, conecta tu cuenta de Google y crea una clave. Así puedes recuperar todo en otro celular.</li>
+    </ol>
+    <h2>Preguntas frecuentes</h2>
+    <details><summary>¿Piggy se conecta a mi banco?</summary><p>No. Tú anotas los movimientos. Piggy nunca pide claves bancarias ni números de tarjeta completos.</p></details>
+    <details><summary>¿Quién puede ver mis gastos?</summary><p>Solo tú. Se guardan cifrados en tu celular, y la copia sube ya cifrada a tu propio Google Drive.</p></details>
+    <details><summary>¿Qué pasa si cambio de celular?</summary><p>Instala Piggy, conecta la misma cuenta de Google y escribe tu clave. Las fotos no forman parte de la copia.</p></details>
+    <details><summary>¿Y si olvido la clave?</summary><p>La copia no se puede abrir. Anota la clave en un lugar seguro.</p></details>
+    <details><summary>No me llegan los avisos</summary><p>En los ajustes del celular, permite las notificaciones de Piggy y deja la batería en Sin restricciones.</p></details>
+    <h2>Qué necesitas</h2>
+    <ul class="need"><li>Un celular Android</li><li>Una cuenta de Google, solo para la copia de respaldo</li></ul>
+    <h2>Tus datos</h2>
+    <p>Piggy no tiene registro, publicidad ni seguimiento, y NOVA no recibe tus datos. El detalle está en la <a href="privacidad/">política de privacidad</a>.</p>
   </main>
-  <footer><a href="../">NOVA Utility Suite</a></footer>
+  <footer><span>© 2026 NOVA Utility</span><a href="../piggy/privacidad/">Política de privacidad</a></footer>
 </div>
 </body>
 </html>

@@ -10,15 +10,28 @@
   :root { --bg:#161616; --surface:#1F1F1F; --border:#2E2E2E; --text:#ECECEC; --muted:#A3A8B0; }
   * { box-sizing: border-box; } html { color-scheme: dark; }
   body { margin:0; background:var(--bg); color:var(--text); font:16px/1.6 "Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,Roboto,sans-serif; }
-  .wrap { max-width:680px; margin:0 auto; padding:48px 24px 40px; }
-  .brand { display:flex; align-items:center; gap:14px; } .brand img { width:48px; height:48px; border-radius:22%; }
-  h1 { font-size:26px; line-height:1.2; margin:0; } .where,footer { color:var(--muted); font-size:14px; }
-  h2 { font-size:17px; margin:32px 0 6px; } p { margin:0 0 10px; color:var(--muted); } .lead { color:var(--text); font-size:18px; margin:28px 0 20px; }
-  a { color:var(--a); } footer { margin-top:48px; padding-top:18px; border-top:1px solid var(--border); }
+  .wrap { max-width:880px; margin:0 auto; padding:32px 24px 40px; } main > p, main > ol, .lead { max-width:68ch; }
+  .back { display:inline-block; margin-bottom:32px; font-size:14px; color:var(--muted); text-decoration:none; } .back:hover { color:var(--text); }
+  .brand { display:flex; align-items:center; gap:16px; } .brand img { width:56px; height:56px; border-radius:22%; }
+  h1 { font-size:30px; line-height:1.2; margin:0; } .where,footer { color:var(--muted); font-size:14px; }
+  h2 { font-size:20px; margin:44px 0 12px; } p { margin:0 0 10px; color:var(--muted); } .lead { color:var(--text); font-size:19px; margin:28px 0 20px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr)); gap:14px; }
+  .card { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:18px; }
+  .card h3 { font-size:16px; margin:0 0 4px; } .card p { margin:0; font-size:15px; }
+  ol { margin:0; padding:0; list-style:none; counter-reset:n; }
+  ol li { counter-increment:n; position:relative; padding:4px 0 14px 44px; color:var(--muted); }
+  ol li::before { content:counter(n); position:absolute; left:0; top:2px; width:28px; height:28px; border-radius:50%; border:1px solid var(--a); color:var(--text); font-size:14px; font-weight:600; display:grid; place-items:center; }
+  details { background:var(--surface); border:1px solid var(--border); border-radius:10px; margin-bottom:10px; }
+  summary { cursor:pointer; padding:14px 18px; font-weight:600; } details p { padding:0 18px 16px; margin:0; }
+  figure { margin:32px 0 0; } figure img { display:block; width:100%; height:auto; border:1px solid var(--border); border-radius:10px; } figcaption { color:var(--muted); font-size:14px; margin-top:8px; }
+  .need { margin:0; padding-left:20px; color:var(--muted); } .note { border:1px solid var(--border); border-radius:10px; padding:14px 18px; color:var(--text); }
+  a { color:var(--a); } :focus-visible { outline:2px solid var(--a); outline-offset:2px; }
+  footer { margin-top:48px; padding-top:18px; border-top:1px solid var(--border); display:flex; gap:20px; flex-wrap:wrap; }
 </style>
 </head>
 <body style="--a:#F2F2F2">
 <div class="wrap">
+  <a class="back" href="../../">← Todas las aplicaciones</a>
   <header class="brand"><img src="../../img/keybit.png" alt=""><div><h1>Privacidad de Keybit</h1><span class="where">Vigente desde el 16 de diciembre de 2026</span></div></header>
   <main>
     <p class="lead">NOVA no tiene servidores propios y no recibe tus datos.</p>
@@ -41,7 +54,7 @@
     <p>Si esta política cambia, la versión nueva se publica en esta página con su fecha. Consultas: <a href="https://github.com/novautility/novautility.github.io/issues">página de NOVA en GitHub</a> (es pública: no escribas ahí datos personales).</p>
     <p><a href="../">Acerca de Keybit</a></p>
   </main>
-  <footer><a href="../../">NOVA Utility Suite</a></footer>
+  <footer><span>© 2026 NOVA Utility</span><a href="../../keybit/privacidad/">Política de privacidad</a></footer>
 </div>
 </body>
 </html>

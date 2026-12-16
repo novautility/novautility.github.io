@@ -4,6 +4,8 @@
 import html
 from pathlib import Path
 
+from guias import GUIAS
+
 FECHA = '16 de diciembre de 2026'
 AQUI = Path(__file__).parent
 CONTACTO = 'https://github.com/novautility/novautility.github.io/issues'
@@ -63,11 +65,23 @@ CSS = '''
   :root { --bg:#161616; --surface:#1F1F1F; --border:#2E2E2E; --text:#ECECEC; --muted:#A3A8B0; }
   * { box-sizing: border-box; } html { color-scheme: dark; }
   body { margin:0; background:var(--bg); color:var(--text); font:16px/1.6 "Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,Roboto,sans-serif; }
-  .wrap { max-width:680px; margin:0 auto; padding:48px 24px 40px; }
-  .brand { display:flex; align-items:center; gap:14px; } .brand img { width:48px; height:48px; border-radius:22%; }
-  h1 { font-size:26px; line-height:1.2; margin:0; } .where,footer { color:var(--muted); font-size:14px; }
-  h2 { font-size:17px; margin:32px 0 6px; } p { margin:0 0 10px; color:var(--muted); } .lead { color:var(--text); font-size:18px; margin:28px 0 20px; }
-  a { color:var(--a); } footer { margin-top:48px; padding-top:18px; border-top:1px solid var(--border); }
+  .wrap { max-width:880px; margin:0 auto; padding:32px 24px 40px; } main > p, main > ol, .lead { max-width:68ch; }
+  .back { display:inline-block; margin-bottom:32px; font-size:14px; color:var(--muted); text-decoration:none; } .back:hover { color:var(--text); }
+  .brand { display:flex; align-items:center; gap:16px; } .brand img { width:56px; height:56px; border-radius:22%; }
+  h1 { font-size:30px; line-height:1.2; margin:0; } .where,footer { color:var(--muted); font-size:14px; }
+  h2 { font-size:20px; margin:44px 0 12px; } p { margin:0 0 10px; color:var(--muted); } .lead { color:var(--text); font-size:19px; margin:28px 0 20px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr)); gap:14px; }
+  .card { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:18px; }
+  .card h3 { font-size:16px; margin:0 0 4px; } .card p { margin:0; font-size:15px; }
+  ol { margin:0; padding:0; list-style:none; counter-reset:n; }
+  ol li { counter-increment:n; position:relative; padding:4px 0 14px 44px; color:var(--muted); }
+  ol li::before { content:counter(n); position:absolute; left:0; top:2px; width:28px; height:28px; border-radius:50%; border:1px solid var(--a); color:var(--text); font-size:14px; font-weight:600; display:grid; place-items:center; }
+  details { background:var(--surface); border:1px solid var(--border); border-radius:10px; margin-bottom:10px; }
+  summary { cursor:pointer; padding:14px 18px; font-weight:600; } details p { padding:0 18px 16px; margin:0; }
+  figure { margin:32px 0 0; } figure img { display:block; width:100%; height:auto; border:1px solid var(--border); border-radius:10px; } figcaption { color:var(--muted); font-size:14px; margin-top:8px; }
+  .need { margin:0; padding-left:20px; color:var(--muted); } .note { border:1px solid var(--border); border-radius:10px; padding:14px 18px; color:var(--text); }
+  a { color:var(--a); } :focus-visible { outline:2px solid var(--a); outline-offset:2px; }
+  footer { margin-top:48px; padding-top:18px; border-top:1px solid var(--border); display:flex; gap:20px; flex-wrap:wrap; }
 '''
 
 def pagina(id, a, titulo, sub, cuerpo, ruta):
@@ -86,11 +100,12 @@ def pagina(id, a, titulo, sub, cuerpo, ruta):
 </head>
 <body style="--a:{a['c']}">
 <div class="wrap">
+  <a class="back" href="{raiz}">← Todas las aplicaciones</a>
   <header class="brand"><img src="{raiz}img/{id}.png" alt=""><div><h1>{titulo}</h1><span class="where">{sub}</span></div></header>
   <main>
 {cuerpo}
   </main>
-  <footer><a href="{raiz}">NOVA Utility Suite</a></footer>
+  <footer><span>© 2026 NOVA Utility</span><a href="{raiz}{id}/privacidad/">Política de privacidad</a></footer>
 </div>
 </body>
 </html>
@@ -99,9 +114,19 @@ def pagina(id, a, titulo, sub, cuerpo, ruta):
 for id, a in APPS.items():
     f = lambda t: t.replace('{n}', a['n']).replace('{archivo}', a.get('archivo', ''))
     dev = ' · En desarrollo' if a.get('dev') else ''
-    pagina(id, a, a['n'], a['d'] + dev, f'''    <p class="lead">{a['que']}</p>
-    <p>{a['n']} es parte de NOVA Utility Suite. No tiene registro, publicidad ni seguimiento.</p>
-    <p><a href="privacidad/">Política de privacidad</a></p>''', id)
+    g = GUIAS[id]
+    sec = [f'    <p class="lead">{g["idea"]}</p>']
+    if dev: sec.append(f'    <p class="note">{a["n"]} está en desarrollo y todavía no se puede descargar. Esto es lo que se busca que haga.</p>')
+    for img, pie, w, h in g.get('img', []):
+        sec.append(f'    <figure><img src="../img/{img}" width="{w}" height="{h}" alt="{pie}"><figcaption>{pie}</figcaption></figure>')
+    sec.append('    <h2>Qué puedes hacer</h2>\n    <div class="grid">\n' + '\n'.join(f'      <div class="card"><h3>{t}</h3><p>{x}</p></div>' for t, x in g['hace']) + '\n    </div>')
+    pasos = lambda t, ps: f'    <h2>{t}</h2>\n    <ol>\n' + '\n'.join(f'      <li>{x}</li>' for x in ps) + '\n    </ol>'
+    sec.append(pasos('Cómo funciona', g['como']))
+    if 'inicio' in g: sec.append(pasos('Primeros pasos', g['inicio']))
+    sec.append('    <h2>Preguntas frecuentes</h2>\n' + '\n'.join(f'    <details><summary>{q}</summary><p>{r}</p></details>' for q, r in g['dudas']))
+    sec.append('    <h2>Qué necesitas</h2>\n    <ul class="need">' + ''.join(f'<li>{x}</li>' for x in g['necesita']) + '</ul>')
+    sec.append(f'    <h2>Tus datos</h2>\n    <p>{a["n"]} no tiene registro, publicidad ni seguimiento, y NOVA no recibe tus datos. El detalle está en la <a href="privacidad/">política de privacidad</a>.</p>')
+    pagina(id, a, a['n'], a['d'] + dev, '\n'.join(sec), id)
     partes = '\n'.join(f'    <h2>{f(t)}</h2>\n' + '\n'.join(f'    <p>{f(x)}</p>' for x in ps) for t, ps in a['p'])
     pagina(id, a, f"Privacidad de {a['n']}", f'Vigente desde el {FECHA}', f'''    <p class="lead">NOVA no tiene servidores propios y no recibe tus datos.</p>
 {partes}
