@@ -10,6 +10,10 @@ FECHA = '16 de diciembre de 2026'
 AQUI = Path(__file__).parent
 CONTACTO = 'https://github.com/novautility/novautility.github.io/issues'
 
+# Apps de celular que cualquiera puede bajar (Diego, 16-dic). Enlace fijo: publicar.ps1 reemplaza el archivo en cada version.
+APK = {'keybit': 'Keybit.apk', 'piggy': 'Piggy.apk'}
+DESCARGA = 'https://github.com/novautility/novautility.github.io/releases/download/android/'
+
 GOOGLE = [
     ('Qué pide a tu cuenta de Google', [
         'Solo si decides conectarla. {n} recibe tu correo y tu perfil básico (nombre y foto) para mostrar qué cuenta está conectada, '
@@ -80,7 +84,9 @@ CSS = '''
   summary { cursor:pointer; padding:14px 18px; font-weight:600; } details p { padding:0 18px 16px; margin:0; }
   figure { margin:32px 0 0; } figure img { display:block; width:100%; height:auto; border:1px solid var(--border); border-radius:10px; } figcaption { color:var(--muted); font-size:14px; margin-top:8px; }
   .need { margin:0; padding-left:20px; color:var(--muted); } .note { border:1px solid var(--border); border-radius:10px; padding:14px 18px; color:var(--text); }
-  a { color:var(--a); } :focus-visible { outline:2px solid var(--a); outline-offset:2px; }
+  .get { display:flex; flex-wrap:wrap; align-items:center; gap:14px; margin:0 0 8px; } .get span { color:var(--muted); font-size:14px; }
+  .btn { display:inline-flex; align-items:center; gap:8px; background:var(--a); color:#101010; text-decoration:none; font-weight:600; font-size:15px; padding:11px 18px; border-radius:10px; } .btn svg { width:18px; height:18px; }
+  a { color:var(--a); } a.btn { color:#101010; } :focus-visible { outline:2px solid var(--a); outline-offset:2px; }
   footer { margin-top:48px; padding-top:18px; border-top:1px solid var(--border); display:flex; gap:20px; flex-wrap:wrap; }
 '''
 
@@ -117,11 +123,18 @@ for id, a in APPS.items():
     g = GUIAS[id]
     sec = [f'    <p class="lead">{g["idea"]}</p>']
     if dev: sec.append(f'    <p class="note">{a["n"]} está en desarrollo y todavía no se puede descargar. Esto es lo que se busca que haga.</p>')
+    if id in APK:
+        sec.append(f'''    <div class="get"><a class="btn" href="{DESCARGA}{APK[id]}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>Descargar {a["n"]} para Android</a><span>Gratis · Archivo APK · Android 9 o superior, 64 bits</span></div>''')
     for img, pie, w, h in g.get('img', []):
         sec.append(f'    <figure><img src="../img/{img}" width="{w}" height="{h}" alt="{pie}"><figcaption>{pie}</figcaption></figure>')
     sec.append('    <h2>Qué puedes hacer</h2>\n    <div class="grid">\n' + '\n'.join(f'      <div class="card"><h3>{t}</h3><p>{x}</p></div>' for t, x in g['hace']) + '\n    </div>')
     pasos = lambda t, ps: f'    <h2>{t}</h2>\n    <ol>\n' + '\n'.join(f'      <li>{x}</li>' for x in ps) + '\n    </ol>'
     sec.append(pasos('Cómo funciona', g['como']))
+    if id in APK: sec.append(pasos('Cómo instalarla en Android', [
+        'En tu celular, abre esta página y toca el botón de descarga.',
+        f'Abre el archivo {APK[id]}. Si Android lo pide, permite que tu navegador instale aplicaciones y vuelve atrás.',
+        'Toca Instalar. Android puede mostrar un aviso porque la aplicación no viene de Google Play.',
+        'Para actualizarla, descarga el archivo otra vez e instálalo encima, sin desinstalar. Tus datos se conservan.']))
     if 'inicio' in g: sec.append(pasos('Primeros pasos', g['inicio']))
     sec.append('    <h2>Preguntas frecuentes</h2>\n' + '\n'.join(f'    <details><summary>{q}</summary><p>{r}</p></details>' for q, r in g['dudas']))
     sec.append('    <h2>Qué necesitas</h2>\n    <ul class="need">' + ''.join(f'<li>{x}</li>' for x in g['necesita']) + '</ul>')

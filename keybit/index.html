@@ -25,7 +25,9 @@
   summary { cursor:pointer; padding:14px 18px; font-weight:600; } details p { padding:0 18px 16px; margin:0; }
   figure { margin:32px 0 0; } figure img { display:block; width:100%; height:auto; border:1px solid var(--border); border-radius:10px; } figcaption { color:var(--muted); font-size:14px; margin-top:8px; }
   .need { margin:0; padding-left:20px; color:var(--muted); } .note { border:1px solid var(--border); border-radius:10px; padding:14px 18px; color:var(--text); }
-  a { color:var(--a); } :focus-visible { outline:2px solid var(--a); outline-offset:2px; }
+  .get { display:flex; flex-wrap:wrap; align-items:center; gap:14px; margin:0 0 8px; } .get span { color:var(--muted); font-size:14px; }
+  .btn { display:inline-flex; align-items:center; gap:8px; background:var(--a); color:#101010; text-decoration:none; font-weight:600; font-size:15px; padding:11px 18px; border-radius:10px; } .btn svg { width:18px; height:18px; }
+  a { color:var(--a); } a.btn { color:#101010; } :focus-visible { outline:2px solid var(--a); outline-offset:2px; }
   footer { margin-top:48px; padding-top:18px; border-top:1px solid var(--border); display:flex; gap:20px; flex-wrap:wrap; }
 </style>
 </head>
@@ -35,6 +37,7 @@
   <header class="brand"><img src="../img/keybit.png" alt=""><div><h1>Keybit</h1><span class="where">Windows · Android</span></div></header>
   <main>
     <p class="lead">Una caja fuerte para tus contraseñas, códigos y notas privadas. Recuerdas una sola contraseña, la maestra, y Keybit recuerda todas las demás.</p>
+    <div class="get"><a class="btn" href="https://github.com/novautility/novautility.github.io/releases/download/android/Keybit.apk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>Descargar Keybit para Android</a><span>Gratis · Archivo APK · Android 9 o superior, 64 bits</span></div>
     <figure><img src="../img/keybit-boveda.png" width="880" height="424" alt="La bóveda en Windows, con datos de ejemplo: filtros, lista y detalle."><figcaption>La bóveda en Windows, con datos de ejemplo: filtros, lista y detalle.</figcaption></figure>
     <h2>Qué puedes hacer</h2>
     <div class="grid">
@@ -51,6 +54,13 @@
       <li>Al abrir Keybit, tu contraseña maestra o tu huella descifran la bóveda solo mientras la usas.</li>
       <li>Se bloquea sola después de unos minutos sin uso.</li>
       <li>Si activas la sincronización, se guarda una copia ya cifrada en una carpeta privada de tu propio Google Drive.</li>
+    </ol>
+    <h2>Cómo instalarla en Android</h2>
+    <ol>
+      <li>En tu celular, abre esta página y toca el botón de descarga.</li>
+      <li>Abre el archivo Keybit.apk. Si Android lo pide, permite que tu navegador instale aplicaciones y vuelve atrás.</li>
+      <li>Toca Instalar. Android puede mostrar un aviso porque la aplicación no viene de Google Play.</li>
+      <li>Para actualizarla, descarga el archivo otra vez e instálalo encima, sin desinstalar. Tus datos se conservan.</li>
     </ol>
     <h2>Primeros pasos</h2>
     <ol>

@@ -77,7 +77,7 @@ GUIAS = {
    ('Automatizar lo habitual','El alquiler, un servicio o una suscripción se anotan solos en su fecha.'),
    ('Manejar soles y dólares','Usa el tipo de cambio público del Banco Central de Reserva del Perú.')],
   como=['Registras la tarjeta con su línea, su día de cierre y su día de pago.','Al anotar una compra, Piggy calcula en qué estado de cuenta entrará.','Suma lo que corresponde pagar y programa los avisos.','Cuando anotas el pago, las compras cubiertas pasan a Pagado.'],
-  inicio=['Crea tus cuentas, por ejemplo Efectivo y Banco.','Agrega tus tarjetas de crédito con sus fechas.','Anota tu primer gasto.','Permite las notificaciones para recibir los avisos.','En Copia de respaldo, conecta tu cuenta de Google y crea una clave. Así puedes recuperar todo en otro celular.'],
+  inicio=['Al abrirla por primera vez, toca Empezar de cero. Si ya usabas Piggy, conecta tu cuenta de Google.','Crea tus cuentas, por ejemplo Efectivo y Banco.','Agrega tus tarjetas de crédito con sus fechas.','Anota tu primer gasto.','Permite las notificaciones para recibir los avisos.','En Copia de respaldo, conecta tu cuenta de Google y crea una clave. Así puedes recuperar todo en otro celular.'],
   dudas=[('¿Piggy se conecta a mi banco?','No. Tú anotas los movimientos. Piggy nunca pide claves bancarias ni números de tarjeta completos.'),
    ('¿Quién puede ver mis gastos?','Solo tú. Se guardan cifrados en tu celular, y la copia sube ya cifrada a tu propio Google Drive.'),
    ('¿Qué pasa si cambio de celular?','Instala Piggy, conecta la misma cuenta de Google y escribe tu clave. Las fotos no forman parte de la copia.'),
