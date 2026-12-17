@@ -1,12 +1,12 @@
 {
     "piggy":  {
-                  "version":  "0.4.1",
+                  "version":  "0.4.2",
                   "minima":  "0",
                   "notas":  [
-                                "La copia de respaldo usa solo Google Drive. Se quitó la conexión anterior con GitHub."
+                                "La línea que marca GASTOS o INGRESOS se ve completa en Inicio, Transacciones y Gráficos."
                             ],
-                  "url":  "https://github.com/novautility/novautility.github.io/releases/download/android/Piggy-0.4.1.apk",
-                  "sha256":  "3606c033e3c1e1d83a400c7a465211b55506a0809259626e3e822c124cd4b7db",
+                  "url":  "https://github.com/novautility/novautility.github.io/releases/download/android/Piggy-0.4.2.apk",
+                  "sha256":  "28be48facd6173bc48103f1df5c909e261ddb626d0e651fdf2df40b779aa2f4d",
                   "size":  23364897
               },
     "keybit":  {
