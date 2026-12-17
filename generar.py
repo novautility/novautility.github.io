@@ -64,6 +64,7 @@ APPS = {
     'kaptor': dict(n='Kaptor', c='#D2554F', d='Windows', que='Capturas y videos de pantalla desde la bandeja: pulsas Impr Pant, eliges una zona, la marcas y la copias o guardas, o la grabas en video.', p=[
         ('Qué guarda', ['Solo sus ajustes y la última zona elegida, en tu PC. Las capturas y los videos quedan únicamente donde tú los guardes.']),
         ('Micrófono y sonido', ['Al grabar un video, y solo si tú lo activas, toma el sonido del PC y el micrófono. Va solo dentro del video, en tu PC.']),
+        ('Teclado y mouse', ['Solo mientras grabas, y solo si activas «Ver teclas» o «Ver clics», lee las teclas y los clics para dibujarlos en el video. No los guarda en ningún otro lado. Por defecto solo muestra atajos (Ctrl + C…), nunca lo que escribes.']),
         ('Con quién se comunica', ['Con nadie mientras no pulses «Buscar en Google». Al pulsarlo, tu navegador envía la zona elegida a Google Lens para buscar imágenes parecidas; Kaptor no guarda copia ni la envía a ningún otro sitio.'])]),
     'sentinel': dict(n='Sentinel', c='#E8833A', d='Android', dev=True, que='Audio en vivo entre dos celulares, a cualquier distancia.', p=[
         ('Estado', ['Sentinel está en desarrollo y todavía no se distribuye. Su política completa se publicará aquí antes de la primera versión.'])]),
