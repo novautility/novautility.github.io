@@ -2,6 +2,7 @@
 # Al agregar una app o cambiar con quien habla: editar APPS y correr  python generar.py
 # Solo hechos comprobados en el codigo. Sin nombres de personas, correos ni marcas de camaras.
 import html
+import json
 from pathlib import Path
 
 from guias import GUIAS
@@ -13,6 +14,8 @@ CONTACTO = 'https://github.com/novautility/novautility.github.io/issues'
 # Apps de celular que cualquiera puede bajar (Diego, 16-dic). Enlace fijo: publicar.ps1 reemplaza el archivo en cada version.
 APK = {'keybit': 'Keybit.apk', 'piggy': 'Piggy.apk'}
 DESCARGA = 'https://github.com/novautility/novautility.github.io/releases/download/android/'
+# La version del boton sale del catalogo: publicar.ps1 corre este archivo despues de cada APK publico.
+VERSION = {i: j['android']['version'] for i, j in json.loads((AQUI.parent / 'Repositorio' / 'catalogo.json').read_text(encoding='utf-8-sig'))['apps'].items() if i in APK}
 
 GOOGLE = [
     ('Qué pide a tu cuenta de Google', [
@@ -70,7 +73,7 @@ CSS = '''
   body { margin:0; background:var(--bg); color:var(--text); font:16px/1.6 "Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,Roboto,sans-serif; }
   .wrap { max-width:880px; margin:0 auto; padding:32px 24px 40px; } main > p, main > ol, .lead { max-width:68ch; }
   .back { display:inline-block; margin-bottom:32px; font-size:14px; color:var(--muted); text-decoration:none; } .back:hover { color:var(--text); }
-  .brand { display:flex; align-items:center; gap:16px; } .brand img { width:56px; height:56px; border-radius:22%; }
+  .brand { display:flex; align-items:center; gap:22px; } .brand img { flex:none; width:56px; height:56px; border-radius:22%; }
   h1 { font-size:30px; line-height:1.2; margin:0; } .where,footer { color:var(--muted); font-size:14px; }
   h2 { font-size:20px; margin:44px 0 12px; } p { margin:0 0 10px; color:var(--muted); } .lead { color:var(--text); font-size:19px; margin:28px 0 20px; }
   .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr)); gap:14px; }
@@ -123,7 +126,7 @@ for id, a in APPS.items():
     sec = [f'    <p class="lead">{g["idea"]}</p>']
     if dev: sec.append(f'    <p class="note">{a["n"]} está en desarrollo y todavía no se puede descargar. Esto es lo que se busca que haga.</p>')
     if id in APK:
-        sec.append(f'''    <div class="get"><a class="btn" href="{DESCARGA}{APK[id]}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>Descargar {a["n"]} para Android</a><span>Gratis · Archivo APK · Android 9 o superior, 64 bits</span></div>''')
+        sec.append(f'''    <div class="get"><a class="btn" href="{DESCARGA}{APK[id]}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>Descargar {a["n"]} {VERSION[id]}</a><span>Archivo APK para Android 9 o superior, 64 bits</span></div>''')
     for img, pie, w, h in g.get('img', []):
         sec.append(f'    <figure><img src="../img/{img}" width="{w}" height="{h}" alt="{pie}"><figcaption>{pie}</figcaption></figure>')
     sec.append('    <h2>Qué puedes hacer</h2>\n    <div class="grid">\n' + '\n'.join(f'      <div class="card"><h3>{t}</h3><p>{x}</p></div>' for t, x in g['hace']) + '\n    </div>')
