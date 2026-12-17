@@ -8,5 +8,15 @@
                   "url":  "https://github.com/novautility/novautility.github.io/releases/download/android/Piggy-0.4.0.apk",
                   "sha256":  "1dd2a2e1c45c267fa382822a2303884f8ce2c302d27806a64c83e34f8a81cfe5",
                   "size":  23364897
-              }
+              },
+    "keybit":  {
+                   "version":  "0.18.0",
+                   "minima":  "0",
+                   "notas":  [
+                                 "Keybit avisa al abrir cuando hay una versión nueva y se actualiza desde el mismo aviso."
+                             ],
+                   "url":  "https://github.com/novautility/novautility.github.io/releases/download/android/Keybit-0.18.0.apk",
+                   "sha256":  "a3aedc7cb67d11c99abf462368f0f032e077da509d4b86e395a4d3c1042aa510",
+                   "size":  30480579
+               }
 }
