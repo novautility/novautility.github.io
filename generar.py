@@ -40,7 +40,7 @@ APPS = {
         ('Qué guarda', ['Sus ajustes y la llave de descarga, solo en tu PC. La llave se guarda cifrada.']),
         ('Con quién se comunica', ['Con GitHub, para consultar las versiones disponibles y descargar las aplicaciones. No envía información sobre ti ni sobre tu PC.'])]),
     'keybit': dict(n='Keybit', c='#F2F2F2', d='Windows · Android', que='Gestor de contraseñas. Guarda tus cuentas cifradas en tu equipo, las sincroniza entre el PC y el celular con tu propio Google Drive y las completa en Android.', p=[
-        ('Qué guarda', ['Tus cuentas, contraseñas y notas, en una bóveda cifrada dentro de tu equipo. Tu contraseña maestra no se guarda ni se envía: si la olvidas, nadie puede recuperarla.']),
+        ('Qué guarda', ['Tus cuentas, contraseñas y notas, en una bóveda cifrada dentro de tu equipo. Tu código de recuperación no se guarda ni se envía: si lo olvidas, nadie puede recuperarlo.']),
         ('Autocompletado en Android', ['Si lo activas, Keybit lee los campos de la pantalla de inicio de sesión solo para reconocer dónde va el usuario y la contraseña. Esa lectura no se guarda ni sale del celular.']),
         *GOOGLE,
         ('Con quién se comunica', ['Solo con Google, y solo si conectas tu cuenta.'])], archivo='tu bóveda'),
