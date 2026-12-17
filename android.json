@@ -1,13 +1,14 @@
 {
     "piggy":  {
-                  "version":  "0.4.4",
+                  "version":  "0.4.5",
                   "minima":  "0",
                   "notas":  [
-                                "Gráficos y categorías: los textos de dos líneas ya no van pegados."
+                                "Gráficos más claros: barras a escala de lo que se ve",
+                                "Columnas completas y cifra siempre visible"
                             ],
-                  "url":  "https://github.com/novautility/novautility.github.io/releases/download/android/Piggy-0.4.4.apk",
-                  "sha256":  "bd799b662153ef7319356c0896a7643b8d8d74c978388bd3f70052fa171238b1",
-                  "size":  23381405
+                  "url":  "https://github.com/novautility/novautility.github.io/releases/download/android/Piggy-0.4.5.apk",
+                  "sha256":  "fd674c08a0667ff40b86e22a1b25d7a6dda0cbd5f0f1bcd65cc2e15c2488e9cc",
+                  "size":  23381409
               },
     "keybit":  {
                    "version":  "0.18.2",
