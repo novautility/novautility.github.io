@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kaptor</title>
+<meta name="description" content="Capturas de pantalla desde la bandeja: pulsas Impr Pant, eliges una zona, la marcas y la copias o guardas.">
+<link rel="icon" href="../img/kaptor.png">
+<style>
+  :root { --bg:#161616; --surface:#1F1F1F; --border:#2E2E2E; --text:#ECECEC; --muted:#A3A8B0; }
+  * { box-sizing: border-box; } html { color-scheme: dark; }
+  body { margin:0; background:var(--bg); color:var(--text); font:16px/1.6 "Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,Roboto,sans-serif; }
+  .wrap { max-width:880px; margin:0 auto; padding:32px 24px 40px; } main > p, main > ol, .lead { max-width:68ch; }
+  .back { display:inline-block; margin-bottom:32px; font-size:14px; color:var(--muted); text-decoration:none; } .back:hover { color:var(--text); }
+  .brand { display:flex; align-items:center; } .brand img { flex:none; margin-right:22px; width:56px; height:56px; border-radius:22%; }
+  h1 { font-size:30px; line-height:1.2; margin:0; } .where,footer { color:var(--muted); font-size:14px; }
+  h2 { font-size:20px; margin:44px 0 12px; } p { margin:0 0 10px; color:var(--muted); } .lead { color:var(--text); font-size:19px; margin:28px 0 20px; }
+  .grid { display:grid; grid-template-columns:1fr; grid-gap:14px; } @media (min-width:600px) { .grid { grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); } }
+  .card { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:18px; }
+  .card h3 { font-size:16px; margin:0 0 4px; } .card p { margin:0; font-size:15px; }
+  ol { margin:0; padding:0; list-style:none; counter-reset:n; }
+  ol li { counter-increment:n; position:relative; padding:4px 0 14px 44px; color:var(--muted); }
+  ol li::before { content:counter(n); position:absolute; left:0; top:2px; width:28px; height:28px; border-radius:50%; border:1px solid var(--a); color:var(--text); font-size:14px; font-weight:600; display:grid; place-items:center; }
+  details { background:var(--surface); border:1px solid var(--border); border-radius:10px; margin-bottom:10px; }
+  summary { cursor:pointer; padding:14px 18px; font-weight:600; } details p { padding:0 18px 16px; margin:0; }
+  figure { margin:32px 0 0; } figure img { display:block; width:100%; height:auto; border:1px solid var(--border); border-radius:10px; } figcaption { color:var(--muted); font-size:14px; margin-top:8px; }
+  .need { margin:0; padding-left:20px; color:var(--muted); } .note { border:1px solid var(--border); border-radius:10px; padding:14px 18px; color:var(--text); }
+  .get { display:flex; flex-wrap:wrap; align-items:center; margin:0 0 8px; } .get span { margin:6px 0; color:var(--muted); font-size:14px; }
+  .btn { display:inline-flex; align-items:center; margin:6px 14px 6px 0; background:var(--a); color:#101010; text-decoration:none; font-weight:600; font-size:15px; padding:11px 18px; border-radius:10px; } .btn svg { flex:none; width:18px; height:18px; margin-right:8px; }
+  a { color:var(--a); } a.btn { color:#101010; } :focus-visible { outline:2px solid var(--a); outline-offset:2px; }
+  footer { margin-top:48px; padding-top:18px; border-top:1px solid var(--border); display:flex; flex-wrap:wrap; } footer > * { margin:0 20px 6px 0; }
+</style>
+</head>
+<body style="--a:#D2554F">
+<div class="wrap">
+  <a class="back" href="../">← Todas las aplicaciones</a>
+  <header class="brand"><img src="../img/kaptor.png" alt=""><div><h1>Kaptor</h1><span class="where">Windows</span></div></header>
+  <main>
+    <p class="lead">Para mostrar algo de la pantalla basta una parte de ella, a veces con una flecha o un recuadro. Kaptor lo hace en dos pasos, sin abrir ventanas.</p>
+    <h2>Qué puedes hacer</h2>
+    <div class="grid">
+      <div class="card"><h3>Elegir la zona</h3><p>Arrastra sobre la pantalla, o haz clic en una ventana o en un monitor para tomarlo entero.</p></div>
+      <div class="card"><h3>Marcar</h3><p>Lápiz, línea, flecha, rectángulo, resaltador y texto, en el color que elijas.</p></div>
+      <div class="card"><h3>Copiar o guardar</h3><p>Ctrl + C la deja lista para pegar en un chat o correo; Ctrl + S la guarda en PNG, JPG o BMP.</p></div>
+      <div class="card"><h3>Buscar parecidas</h3><p>Abre Google Lens en tu navegador con la imagen lista para pegar.</p></div>
+    </div>
+    <h2>Cómo funciona</h2>
+    <ol>
+      <li>Kaptor espera junto al reloj, sin ventana.</li>
+      <li>Al pulsar Impr Pant congela la pantalla y te deja elegir la zona.</li>
+      <li>La captura no sale de tu PC salvo que tú la pegues o la compartas.</li>
+    </ol>
+    <h2>Primeros pasos</h2>
+    <ol>
+      <li>Instala Kaptor desde NOVA.</li>
+      <li>Pulsa Impr Pant y arrastra sobre lo que quieras capturar.</li>
+      <li>Pulsa Ctrl + C y pega donde la necesites.</li>
+    </ol>
+    <h2>Preguntas frecuentes</h2>
+    <details><summary>Impr Pant abre otra herramienta</summary><p>Windows 11 la usa para Recortes. En Configuración, Accesibilidad, Teclado, apaga «Usar Impr Pant para abrir la captura de pantalla», o elige otro atajo en los Ajustes de Kaptor.</p></details>
+    <details><summary>¿Dónde están los ajustes?</summary><p>Haz clic derecho en el ícono de Kaptor junto al reloj y elige Ajustes.</p></details>
+    <details><summary>¿Cómo la cierro del todo?</summary><p>Clic derecho en su ícono y Salir.</p></details>
+    <h2>Qué necesitas</h2>
+    <ul class="need"><li>Windows 10 u 11</li></ul>
+    <h2>Tus datos</h2>
+    <p>Kaptor no tiene registro, publicidad ni seguimiento, y NOVA no recibe tus datos. El detalle está en la <a href="privacidad/">política de privacidad</a>.</p>
+  </main>
+  <footer><span>© 2026 NOVA Utility</span><a href="../kaptor/privacidad/">Política de privacidad</a></footer>
+</div>
+</body>
+</html>

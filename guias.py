@@ -55,6 +55,18 @@ GUIAS = {
    ('¿Necesito VB-CABLE?','Solo para reforzar la voz, compartir el sonido del PC o usar el celular como micrófono. Lo demás funciona sin él.'),
    ('¿Cómo la cierro del todo?','La ✕ la deja junto al reloj. Haz clic derecho en el número y elige Cerrar Sonora.')],
   necesita=['Windows 10 u 11','VB-CABLE, solo para algunas funciones']),
+ 'kaptor': dict(
+  idea='Para mostrar algo de la pantalla basta una parte de ella, a veces con una flecha o un recuadro. Kaptor lo hace en dos pasos, sin abrir ventanas.',
+  hace=[('Elegir la zona','Arrastra sobre la pantalla, o haz clic en una ventana o en un monitor para tomarlo entero.'),
+   ('Marcar','Lápiz, línea, flecha, rectángulo, resaltador y texto, en el color que elijas.'),
+   ('Copiar o guardar','Ctrl + C la deja lista para pegar en un chat o correo; Ctrl + S la guarda en PNG, JPG o BMP.'),
+   ('Buscar parecidas','Abre Google Lens en tu navegador con la imagen lista para pegar.')],
+  como=['Kaptor espera junto al reloj, sin ventana.','Al pulsar Impr Pant congela la pantalla y te deja elegir la zona.','La captura no sale de tu PC salvo que tú la pegues o la compartas.'],
+  inicio=['Instala Kaptor desde NOVA.','Pulsa Impr Pant y arrastra sobre lo que quieras capturar.','Pulsa Ctrl + C y pega donde la necesites.'],
+  dudas=[('Impr Pant abre otra herramienta','Windows 11 la usa para Recortes. En Configuración, Accesibilidad, Teclado, apaga «Usar Impr Pant para abrir la captura de pantalla», o elige otro atajo en los Ajustes de Kaptor.'),
+   ('¿Dónde están los ajustes?','Haz clic derecho en el ícono de Kaptor junto al reloj y elige Ajustes.'),
+   ('¿Cómo la cierro del todo?','Clic derecho en su ícono y Salir.')],
+  necesita=['Windows 10 u 11']),
  'warden': dict(
   idea='Si tienes cámaras de varias marcas, cada una obliga a usar su propia aplicación. Warden las muestra todas juntas en una sola ventana.',
   hace=[('Ver todas a la vez','Cada cámara ocupa un cuadro. Con un toque pasa a pantalla completa.'),
