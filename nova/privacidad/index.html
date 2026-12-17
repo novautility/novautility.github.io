@@ -12,10 +12,10 @@
   body { margin:0; background:var(--bg); color:var(--text); font:16px/1.6 "Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,Roboto,sans-serif; }
   .wrap { max-width:880px; margin:0 auto; padding:32px 24px 40px; } main > p, main > ol, .lead { max-width:68ch; }
   .back { display:inline-block; margin-bottom:32px; font-size:14px; color:var(--muted); text-decoration:none; } .back:hover { color:var(--text); }
-  .brand { display:flex; align-items:center; gap:22px; } .brand img { flex:none; width:56px; height:56px; border-radius:22%; }
+  .brand { display:flex; align-items:center; } .brand img { flex:none; margin-right:22px; width:56px; height:56px; border-radius:22%; }
   h1 { font-size:30px; line-height:1.2; margin:0; } .where,footer { color:var(--muted); font-size:14px; }
   h2 { font-size:20px; margin:44px 0 12px; } p { margin:0 0 10px; color:var(--muted); } .lead { color:var(--text); font-size:19px; margin:28px 0 20px; }
-  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr)); gap:14px; }
+  .grid { display:grid; grid-template-columns:1fr; grid-gap:14px; } @media (min-width:600px) { .grid { grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); } }
   .card { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:18px; }
   .card h3 { font-size:16px; margin:0 0 4px; } .card p { margin:0; font-size:15px; }
   ol { margin:0; padding:0; list-style:none; counter-reset:n; }
@@ -25,10 +25,10 @@
   summary { cursor:pointer; padding:14px 18px; font-weight:600; } details p { padding:0 18px 16px; margin:0; }
   figure { margin:32px 0 0; } figure img { display:block; width:100%; height:auto; border:1px solid var(--border); border-radius:10px; } figcaption { color:var(--muted); font-size:14px; margin-top:8px; }
   .need { margin:0; padding-left:20px; color:var(--muted); } .note { border:1px solid var(--border); border-radius:10px; padding:14px 18px; color:var(--text); }
-  .get { display:flex; flex-wrap:wrap; align-items:center; gap:14px; margin:0 0 8px; } .get span { color:var(--muted); font-size:14px; }
-  .btn { display:inline-flex; align-items:center; gap:8px; background:var(--a); color:#101010; text-decoration:none; font-weight:600; font-size:15px; padding:11px 18px; border-radius:10px; } .btn svg { width:18px; height:18px; }
+  .get { display:flex; flex-wrap:wrap; align-items:center; margin:0 0 8px; } .get span { margin:6px 0; color:var(--muted); font-size:14px; }
+  .btn { display:inline-flex; align-items:center; margin:6px 14px 6px 0; background:var(--a); color:#101010; text-decoration:none; font-weight:600; font-size:15px; padding:11px 18px; border-radius:10px; } .btn svg { flex:none; width:18px; height:18px; margin-right:8px; }
   a { color:var(--a); } a.btn { color:#101010; } :focus-visible { outline:2px solid var(--a); outline-offset:2px; }
-  footer { margin-top:48px; padding-top:18px; border-top:1px solid var(--border); display:flex; gap:20px; flex-wrap:wrap; }
+  footer { margin-top:48px; padding-top:18px; border-top:1px solid var(--border); display:flex; flex-wrap:wrap; } footer > * { margin:0 20px 6px 0; }
 </style>
 </head>
 <body style="--a:#7C5CFF">
