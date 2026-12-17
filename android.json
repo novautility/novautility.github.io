@@ -1,0 +1,12 @@
+{
+    "piggy":  {
+                  "version":  "0.4.0",
+                  "minima":  "0",
+                  "notas":  [
+                                "Piggy avisa al abrir cuando hay una versión nueva y se actualiza desde el mismo aviso."
+                            ],
+                  "url":  "https://github.com/novautility/novautility.github.io/releases/download/android/Piggy-0.4.0.apk",
+                  "sha256":  "1dd2a2e1c45c267fa382822a2303884f8ce2c302d27806a64c83e34f8a81cfe5",
+                  "size":  23364897
+              }
+}
