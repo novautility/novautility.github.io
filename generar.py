@@ -61,8 +61,9 @@ APPS = {
         ('Qué guarda', ['Tus movimientos, tarjetas, recordatorios y fotos, cifrados y solo en tu celular.']),
         *GOOGLE,
         ('Con quién se comunica', ['Con Google, solo si conectas tu cuenta. Las fotos que agregas a tus movimientos no se suben.', 'Con el Banco Central de Reserva del Perú, para consultar el tipo de cambio público. En esa consulta no va ningún dato tuyo.', 'Con la página de NOVA, alojada en GitHub, para saber si hay una versión nueva y descargarla. No envía datos tuyos; como con cualquier página, GitHub ve la dirección IP desde la que se consulta.'])], archivo='la copia de respaldo de tus movimientos', lectura='Queda en una carpeta privada, protegida por tu cuenta de Google. Si además le pones una clave de Piggy, se cifra con ella en tu celular antes de subir y Google tampoco puede leerla.'),
-    'kaptor': dict(n='Kaptor', c='#D2554F', d='Windows', que='Capturas de pantalla desde la bandeja: pulsas Impr Pant, eliges una zona, la marcas y la copias o guardas.', p=[
-        ('Qué guarda', ['Solo sus ajustes, en tu PC. Las capturas quedan únicamente donde tú las guardes.']),
+    'kaptor': dict(n='Kaptor', c='#D2554F', d='Windows', que='Capturas y videos de pantalla desde la bandeja: pulsas Impr Pant, eliges una zona, la marcas y la copias o guardas, o la grabas en video.', p=[
+        ('Qué guarda', ['Solo sus ajustes y la última zona elegida, en tu PC. Las capturas y los videos quedan únicamente donde tú los guardes.']),
+        ('Micrófono y sonido', ['Al grabar un video, y solo si tú lo activas, toma el sonido del PC y el micrófono. Va solo dentro del video, en tu PC.']),
         ('Con quién se comunica', ['Con nadie. «Buscar en Google» solo abre Google Lens en tu navegador con la imagen copiada; tú decides si la pegas.'])]),
     'sentinel': dict(n='Sentinel', c='#E8833A', d='Android', dev=True, que='Audio en vivo entre dos celulares, a cualquier distancia.', p=[
         ('Estado', ['Sentinel está en desarrollo y todavía no se distribuye. Su política completa se publicará aquí antes de la primera versión.'])]),
