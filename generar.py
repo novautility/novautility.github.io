@@ -21,8 +21,7 @@ GOOGLE = [
         '{n} no puede ver, cambiar ni borrar tus otros archivos de Drive.',
     ]),
     ('Para qué lo usa', [
-        'Para guardar y recuperar un único archivo cifrado: {archivo}. Se cifra en tu equipo antes de subir, así que Google guarda el '
-        'archivo pero no puede leerlo.',
+        'Para guardar y recuperar un único archivo: {archivo}. {lectura}',
         'El uso y la transferencia de la información recibida de las API de Google cumplen la '
         '<a href="https://developers.google.com/terms/api-services-user-data-policy">Política de Datos del Usuario de los Servicios de '
         'las API de Google</a>, incluidos los requisitos de uso limitado. Esa información no se vende, no se usa para publicidad ni para '
@@ -55,10 +54,10 @@ APPS = {
     'warden': dict(n='Warden', c='#E0A82E', d='Windows · Android', que='Cámaras de seguridad de distintos fabricantes, reunidas en una sola pantalla.', p=[
         ('Qué guarda', ['Sus ajustes, y las fotos y grabaciones que tú hagas, en tu propio equipo. Las claves de las cámaras se guardan cifradas.']),
         ('Con quién se comunica', ['Con tus cámaras, directamente o mediante el servicio de cada fabricante, que tiene su propia política de privacidad. NOVA no recibe el video, el sonido ni las claves.'])]),
-    'piggy': dict(n='Piggy', c='#46BF8D', d='Android', que='Registro de gastos y seguimiento de tarjetas de crédito: ciclos de facturación, fechas de pago y recordatorios. Puede guardar una copia de respaldo cifrada en tu propio Google Drive.', p=[
+    'piggy': dict(n='Piggy', c='#46BF8D', d='Android', que='Registro de gastos y seguimiento de tarjetas de crédito: ciclos de facturación, fechas de pago y recordatorios. Puede guardar una copia de respaldo en tu propio Google Drive.', p=[
         ('Qué guarda', ['Tus movimientos, tarjetas, recordatorios y fotos, cifrados y solo en tu celular.']),
         *GOOGLE,
-        ('Con quién se comunica', ['Con Google, solo si conectas tu cuenta. Las fotos que agregas a tus movimientos no se suben.', 'Con el Banco Central de Reserva del Perú, para consultar el tipo de cambio público. En esa consulta no va ningún dato tuyo.'])], archivo='la copia de respaldo de tus movimientos'),
+        ('Con quién se comunica', ['Con Google, solo si conectas tu cuenta. Las fotos que agregas a tus movimientos no se suben.', 'Con el Banco Central de Reserva del Perú, para consultar el tipo de cambio público. En esa consulta no va ningún dato tuyo.'])], archivo='la copia de respaldo de tus movimientos', lectura='Queda en una carpeta privada, protegida por tu cuenta de Google. Si además le pones una clave de Piggy, se cifra con ella en tu celular antes de subir y Google tampoco puede leerla.'),
     'sentinel': dict(n='Sentinel', c='#E8833A', d='Android', dev=True, que='Audio en vivo entre dos celulares, a cualquier distancia.', p=[
         ('Estado', ['Sentinel está en desarrollo y todavía no se distribuye. Su política completa se publicará aquí antes de la primera versión.'])]),
     'netcom': dict(n='Netcom', c='#14B8A6', d='Windows', dev=True, que='La red de casa a la vista: dispositivos conectados, consumo por equipo y control del router.', p=[
@@ -118,7 +117,7 @@ def pagina(id, a, titulo, sub, cuerpo, ruta):
 ''', encoding='utf8', newline='\n')
 
 for id, a in APPS.items():
-    f = lambda t: t.replace('{n}', a['n']).replace('{archivo}', a.get('archivo', ''))
+    f = lambda t: t.replace('{n}', a['n']).replace('{archivo}', a.get('archivo', '')).replace('{lectura}', a.get('lectura', 'Se cifra en tu equipo antes de subir, así que Google guarda el archivo pero no puede leerlo.'))
     dev = ' · En desarrollo' if a.get('dev') else ''
     g = GUIAS[id]
     sec = [f'    <p class="lead">{g["idea"]}</p>']
