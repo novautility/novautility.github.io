@@ -1,12 +1,12 @@
 {
     "piggy":  {
-                  "version":  "0.4.0",
+                  "version":  "0.4.1",
                   "minima":  "0",
                   "notas":  [
-                                "Piggy avisa al abrir cuando hay una versión nueva y se actualiza desde el mismo aviso."
+                                "La copia de respaldo usa solo Google Drive. Se quitó la conexión anterior con GitHub."
                             ],
-                  "url":  "https://github.com/novautility/novautility.github.io/releases/download/android/Piggy-0.4.0.apk",
-                  "sha256":  "1dd2a2e1c45c267fa382822a2303884f8ce2c302d27806a64c83e34f8a81cfe5",
+                  "url":  "https://github.com/novautility/novautility.github.io/releases/download/android/Piggy-0.4.1.apk",
+                  "sha256":  "3606c033e3c1e1d83a400c7a465211b55506a0809259626e3e822c124cd4b7db",
                   "size":  23364897
               },
     "keybit":  {
