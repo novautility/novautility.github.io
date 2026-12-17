@@ -12,14 +12,13 @@
                   "size":  23381405
               },
     "keybit":  {
-                   "version":  "0.18.1",
+                   "version":  "0.18.2",
                    "minima":  "0",
                    "notas":  [
-                                 "Keybit se queda siempre en vertical.",
-                                 "Celulares de pantalla pequeña: la ventana Ícono y los botones se ven completos, sin palabras cortadas."
+                                 "Las próximas actualizaciones se instalan sin pedir confirmación y Keybit se vuelve a abrir sola."
                              ],
-                   "url":  "https://github.com/novautility/novautility.github.io/releases/download/android/Keybit-0.18.1.apk",
-                   "sha256":  "aae236c64cd088fae3f9d4c39b1501c50c7060c58ddbf503f30772b70ea3d588",
-                   "size":  30546271
+                   "url":  "https://github.com/novautility/novautility.github.io/releases/download/android/Keybit-0.18.2.apk",
+                   "sha256":  "bb08ad0dfc955ed1fa489a3ee16d856465d4d6b632e5144d8110f798266eeeff",
+                   "size":  30546427
                }
 }
