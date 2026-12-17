@@ -46,7 +46,7 @@ APPS = {
         ('Qué guarda', ['Tus cuentas, contraseñas y notas, en una bóveda cifrada dentro de tu equipo. Tu código de recuperación no se guarda ni se envía: si lo olvidas, nadie puede recuperarlo.']),
         ('Autocompletado en Android', ['Si lo activas, Keybit lee los campos de la pantalla de inicio de sesión solo para reconocer dónde va el usuario y la contraseña. Esa lectura no se guarda ni sale del celular.']),
         *GOOGLE,
-        ('Con quién se comunica', ['Solo con Google, y solo si conectas tu cuenta.'])], archivo='tu bóveda'),
+        ('Con quién se comunica', ['Con Google, solo si conectas tu cuenta.', 'En Android, con la página de NOVA, alojada en GitHub, para saber si hay una versión nueva y descargarla. No envía datos tuyos; como con cualquier página, GitHub ve la dirección IP desde la que se consulta.'])], archivo='tu bóveda'),
     'kameo': dict(n='Kameo', c='#075FE5', d='Windows · Android', que='El celular como cámara web y micrófono del PC, conectado por USB.', p=[
         ('Qué guarda', ['Solo sus ajustes y un registro técnico, en tu PC.']),
         ('Cámara y micrófono', ['La imagen y el sonido pasan del celular al PC por el cable USB. Kameo no los envía por internet.']),
@@ -60,7 +60,7 @@ APPS = {
     'piggy': dict(n='Piggy', c='#46BF8D', d='Android', que='Registro de gastos y seguimiento de tarjetas de crédito: ciclos de facturación, fechas de pago y recordatorios. Puede guardar una copia de respaldo en tu propio Google Drive.', p=[
         ('Qué guarda', ['Tus movimientos, tarjetas, recordatorios y fotos, cifrados y solo en tu celular.']),
         *GOOGLE,
-        ('Con quién se comunica', ['Con Google, solo si conectas tu cuenta. Las fotos que agregas a tus movimientos no se suben.', 'Con el Banco Central de Reserva del Perú, para consultar el tipo de cambio público. En esa consulta no va ningún dato tuyo.'])], archivo='la copia de respaldo de tus movimientos', lectura='Queda en una carpeta privada, protegida por tu cuenta de Google. Si además le pones una clave de Piggy, se cifra con ella en tu celular antes de subir y Google tampoco puede leerla.'),
+        ('Con quién se comunica', ['Con Google, solo si conectas tu cuenta. Las fotos que agregas a tus movimientos no se suben.', 'Con el Banco Central de Reserva del Perú, para consultar el tipo de cambio público. En esa consulta no va ningún dato tuyo.', 'Con la página de NOVA, alojada en GitHub, para saber si hay una versión nueva y descargarla. No envía datos tuyos; como con cualquier página, GitHub ve la dirección IP desde la que se consulta.'])], archivo='la copia de respaldo de tus movimientos', lectura='Queda en una carpeta privada, protegida por tu cuenta de Google. Si además le pones una clave de Piggy, se cifra con ella en tu celular antes de subir y Google tampoco puede leerla.'),
     'sentinel': dict(n='Sentinel', c='#E8833A', d='Android', dev=True, que='Audio en vivo entre dos celulares, a cualquier distancia.', p=[
         ('Estado', ['Sentinel está en desarrollo y todavía no se distribuye. Su política completa se publicará aquí antes de la primera versión.'])]),
     'netcom': dict(n='Netcom', c='#14B8A6', d='Windows', dev=True, que='La red de casa a la vista: dispositivos conectados, consumo por equipo y control del router.', p=[
@@ -138,7 +138,7 @@ for id, a in APPS.items():
         'Si el navegador avisa que «Este tipo de archivo puede dañar tu dispositivo», toca Descargar de todas formas. Es un aviso general para las aplicaciones que se bajan fuera de Google Play; no significa que haya encontrado un problema.',
         f'Abre el archivo {APK[id]}. Si Android lo pide, permite que tu navegador instale aplicaciones y vuelve atrás.',
         'Toca Instalar. Android puede mostrar un aviso porque la aplicación no viene de Google Play.',
-        'Para actualizarla, descarga el archivo otra vez e instálalo encima, sin desinstalar. Tus datos se conservan.']))
+        f'{a["n"]} avisa al abrir cuando hay una versión nueva: toca Actualizar y confirma. También puedes descargar el archivo otra vez e instalarlo encima, sin desinstalar. Tus datos se conservan.']))
     if 'inicio' in g: sec.append(pasos('Primeros pasos', g['inicio']))
     sec.append('    <h2>Preguntas frecuentes</h2>\n' + '\n'.join(f'    <details><summary>{q}</summary><p>{r}</p></details>' for q, r in g['dudas']))
     sec.append('    <h2>Qué necesitas</h2>\n    <ul class="need">' + ''.join(f'<li>{x}</li>' for x in g['necesita']) + '</ul>')
