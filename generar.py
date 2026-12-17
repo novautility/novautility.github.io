@@ -131,6 +131,7 @@ for id, a in APPS.items():
     sec.append(pasos('Cómo funciona', g['como']))
     if id in APK: sec.append(pasos('Cómo instalarla en Android', [
         'En tu celular, abre esta página y toca el botón de descarga.',
+        'Si el navegador avisa que «Este tipo de archivo puede dañar tu dispositivo», toca Descargar de todas formas. Es un aviso general para las aplicaciones que se bajan fuera de Google Play; no significa que haya encontrado un problema.',
         f'Abre el archivo {APK[id]}. Si Android lo pide, permite que tu navegador instale aplicaciones y vuelve atrás.',
         'Toca Instalar. Android puede mostrar un aviso porque la aplicación no viene de Google Play.',
         'Para actualizarla, descarga el archivo otra vez e instálalo encima, sin desinstalar. Tus datos se conservan.']))

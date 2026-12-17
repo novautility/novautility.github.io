@@ -22,11 +22,11 @@ GUIAS = {
    ('Abrir rápido','Con Windows Hello en el PC o con tu huella en el celular.'),
    ('Cuidar lo que copias','Una contraseña copiada se borra del portapapeles a los 30 segundos.')],
   como=['Creas tu contraseña maestra. Con ella se cifra la bóveda dentro de tu equipo.','Al abrir Keybit, tu contraseña maestra o tu huella descifran la bóveda solo mientras la usas.','Se bloquea sola después de unos minutos sin uso.','Si activas la sincronización, se guarda una copia ya cifrada en una carpeta privada de tu propio Google Drive.'],
-  inicio=['Instala Keybit y elige una contraseña maestra. Funciona bien una frase de cuatro o cinco palabras sin relación entre sí.','Anótala en papel y guárdala en un lugar seguro. Nadie puede recuperarla por ti.','Agrega tu primera cuenta con el botón +.','En Ajustes, Sincronización, toca Conectar y elige tu cuenta de Google.','En el segundo equipo, elige Traer de mi otro equipo, entra con la misma cuenta y escribe la misma contraseña maestra.'],
+  inicio=['Instala Keybit y elige una contraseña maestra. Funciona bien una frase de cuatro o cinco palabras sin relación entre sí.','Anótala en papel y guárdala en un lugar seguro. Nadie puede recuperarla por ti.','Agrega tu primera cuenta con el botón +.','En Ajustes, Sincronización, toca Conectar y elige tu cuenta de Google.','En el segundo equipo, elige Vincular con Google, entra con la misma cuenta y escribe la misma contraseña maestra.'],
   dudas=[('¿Qué pasa si olvido la contraseña maestra?','La bóveda no se puede abrir. No existe una forma de recuperarla, y esa es la razón por la que nadie más puede entrar.'),
    ('¿Google puede leer mis contraseñas?','No. El archivo se cifra en tu equipo antes de subir y la llave es tu contraseña maestra.'),
    ('¿Funciona sin internet?','Sí. Los cambios se guardan en el equipo y se sincronizan cuando vuelve la conexión.'),
-   ('¿Qué pasa si pierdo el celular?','Sin tu huella o tu contraseña maestra no se abre. En un celular nuevo recuperas todo con Traer de mi otro equipo, si tenías la sincronización activa.'),
+   ('¿Qué pasa si pierdo el celular?','Sin tu huella o tu contraseña maestra no se abre. En un celular nuevo recuperas todo con Vincular con Google, si tenías la sincronización activa.'),
    ('¿Se completa en todas las aplicaciones?','En la mayoría. Algunas, sobre todo de bancos, bloquean el autocompletado; ahí puedes copiar y pegar.')],
   necesita=['Windows 10 u 11, o Android','Una cuenta de Google, solo si quieres sincronizar']),
  'kameo': dict(
