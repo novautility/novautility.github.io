@@ -1,13 +1,15 @@
 {
     "piggy":  {
-                  "version":  "0.4.2",
+                  "version":  "0.4.3",
                   "minima":  "0",
                   "notas":  [
-                                "La línea que marca GASTOS o INGRESOS se ve completa en Inicio, Transacciones y Gráficos."
+                                "Gráficos: todas las tarjetas del mismo alto.",
+                                "Mis tarjetas: Asignado, Gastado y Disponible, y un botón ⓘ que explica cada dato y de dónde sacarlo.",
+                                "Las próximas actualizaciones se instalan sin pedir confirmación."
                             ],
-                  "url":  "https://github.com/novautility/novautility.github.io/releases/download/android/Piggy-0.4.2.apk",
-                  "sha256":  "28be48facd6173bc48103f1df5c909e261ddb626d0e651fdf2df40b779aa2f4d",
-                  "size":  23364897
+                  "url":  "https://github.com/novautility/novautility.github.io/releases/download/android/Piggy-0.4.3.apk",
+                  "sha256":  "460f0320898b7ea5352903f7e3ce86f530e528582a61a345456ffbfcb36e3b7a",
+                  "size":  23381405
               },
     "keybit":  {
                    "version":  "0.18.1",
