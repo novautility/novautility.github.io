@@ -1,23 +1,27 @@
 {
-    "piggy":  {
-                  "version":  "0.4.5",
-                  "minima":  "0",
-                  "notas":  [
-                                "Gráficos más claros: barras a escala de lo que se ve",
-                                "Columnas completas y cifra siempre visible"
-                            ],
-                  "url":  "https://github.com/novautility/novautility.github.io/releases/download/android/Piggy-0.4.5.apk",
-                  "sha256":  "fd674c08a0667ff40b86e22a1b25d7a6dda0cbd5f0f1bcd65cc2e15c2488e9cc",
-                  "size":  23381409
-              },
-    "keybit":  {
-                   "version":  "0.18.2",
-                   "minima":  "0",
-                   "notas":  [
-                                 "Las próximas actualizaciones se instalan sin pedir confirmación y Keybit se vuelve a abrir sola."
-                             ],
-                   "url":  "https://github.com/novautility/novautility.github.io/releases/download/android/Keybit-0.18.2.apk",
-                   "sha256":  "bb08ad0dfc955ed1fa489a3ee16d856465d4d6b632e5144d8110f798266eeeff",
-                   "size":  30546427
-               }
+  "piggy": {
+    "version": "0.4.5",
+    "minima": "0",
+    "notas": [
+      "Gráficos más claros: barras a escala de lo que se ve",
+      "Columnas completas y cifra siempre visible"
+    ],
+    "url": "https://github.com/novautility/novautility.github.io/releases/download/android/Piggy-0.4.5.apk",
+    "sha256": "fd674c08a0667ff40b86e22a1b25d7a6dda0cbd5f0f1bcd65cc2e15c2488e9cc",
+    "size": 23381409
+  },
+  "keybit": {
+    "version": "0.18.2",
+    "minima": "0",
+    "notas": [
+      "Las próximas actualizaciones se instalan sin pedir confirmación y Keybit se vuelve a abrir sola."
+    ],
+    "url": "https://github.com/novautility/novautility.github.io/releases/download/android/Keybit-0.18.2.apk",
+    "sha256": "bb08ad0dfc955ed1fa489a3ee16d856465d4d6b632e5144d8110f798266eeeff",
+    "size": 30546427
+  },
+  "warden": {
+    "version": "0.2.51",
+    "paquete": "warden-indice.bin"
+  }
 }
