@@ -21,7 +21,13 @@
     "size": 30546427
   },
   "warden": {
-    "version": "0.2.56",
-    "paquete": "warden-indice.bin"
+    "version": "0.2.57",
+    "paquete": "warden-indice.bin",
+    "huellas": {
+      "com.view.ppcs": "1dff4a2f7786e31baabf36e3d0989a18934971727de36dfe63ba7355bdaeefa8",
+      "com.yoosee": "a2a8fb75c2cc8003d7ad2dff081b59126cd0024d9f6d78b9337413b8bc24c642",
+      "pe.nova.ezviz": "dd7b0fa95f2fd85aeb95904cfb43b95c9460ea38ce3e18a2cb4c439b63496baf",
+      "pe.nova.warden": "485b0cf925fc1fe328f6d0a149c8066e5191e630a57dcebc6beeccd9302c2ba7"
+    }
   }
 }
