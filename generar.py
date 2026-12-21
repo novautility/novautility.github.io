@@ -14,6 +14,8 @@ CONTACTO = 'https://github.com/novautility/novautility.github.io/issues'
 # Apps de celular que cualquiera puede bajar (Diego, 16-dic). Enlace fijo: publicar.ps1 reemplaza el archivo en cada version.
 APK = {'keybit': 'Keybit.apk', 'piggy': 'Piggy.apk'}
 DESCARGA = 'https://github.com/novautility/novautility.github.io/releases/download/android/'
+# Apps that install from an encrypted package with a PIN (Diego, 20-dic): the button gives the installer.
+INSTALADOR = {'warden': 'Instalador-Warden.apk'}
 # La version del boton sale del catalogo: publicar.ps1 corre este archivo despues de cada APK publico.
 VERSION = {i: j['android']['version'] for i, j in json.loads((AQUI.parent / 'Repositorio' / 'catalogo.json').read_text(encoding='utf-8-sig'))['apps'].items() if i in APK}
 
@@ -56,7 +58,8 @@ APPS = {
         ('Con quién se comunica', ['Con nadie. Sonora no usa internet.'])]),
     'warden': dict(n='Warden', c='#E0A82E', d='Windows · Android', que='Cámaras de seguridad de distintos fabricantes, reunidas en una sola pantalla.', p=[
         ('Qué guarda', ['Sus ajustes, y las fotos y grabaciones que tú hagas, en tu propio equipo. Las claves de las cámaras se guardan cifradas.']),
-        ('Con quién se comunica', ['Con tus cámaras, directamente o mediante el servicio de cada fabricante, que tiene su propia política de privacidad. NOVA no recibe el video, el sonido ni las claves.'])]),
+        ('Con quién se comunica', ['Con tus cámaras, directamente o mediante el servicio de cada fabricante, que tiene su propia política de privacidad. NOVA no recibe el video, el sonido ni las claves.',
+            'En Android, el Instalador de Warden se comunica con la página de NOVA, alojada en GitHub, para descargar el paquete cifrado de Warden y saber si hay una versión nueva. El PIN no sale del celular; como con cualquier página, GitHub ve la dirección IP desde la que se descarga.'])]),
     'piggy': dict(n='Piggy', c='#46BF8D', d='Android', que='Registro de gastos y seguimiento de tarjetas de crédito: ciclos de facturación, fechas de pago y recordatorios. Puede guardar una copia de respaldo en tu propio Google Drive.', p=[
         ('Qué guarda', ['Tus movimientos, tarjetas, recordatorios y fotos, cifrados y solo en tu celular.']),
         *GOOGLE,
@@ -133,6 +136,9 @@ for id, a in APPS.items():
     if dev: sec.append(f'    <p class="note">{a["n"]} está en desarrollo y todavía no se puede descargar. Esto es lo que se busca que haga.</p>')
     if id in APK:
         sec.append(f'''    <div class="get"><a class="btn" href="{DESCARGA}{APK[id]}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>Descargar {a["n"]} {VERSION[id]}</a><span>Archivo APK para Android 9 o superior, 64 bits</span></div>''')
+    if id in INSTALADOR:
+        # Warden (Diego, 20-dic): only for people with the PIN; the package itself is encrypted.
+        sec.append(f'''    <div class="get"><a class="btn" href="{DESCARGA}{INSTALADOR[id]}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>Descargar el Instalador de Warden</a><span>Para Android 8 o superior, 64 bits. Solo funciona con el PIN que te dé quien te invitó.</span></div>''')
     for img, pie, w, h in g.get('img', []):
         sec.append(f'    <figure><img src="../img/{img}" width="{w}" height="{h}" alt="{pie}"><figcaption>{pie}</figcaption></figure>')
     sec.append('    <h2>Qué puedes hacer</h2>\n    <div class="grid">\n' + '\n'.join(f'      <div class="card"><h3>{t}</h3><p>{x}</p></div>' for t, x in g['hace']) + '\n    </div>')

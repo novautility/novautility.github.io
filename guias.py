@@ -78,7 +78,7 @@ GUIAS = {
   inicio=['Instala la aplicación oficial de cada cámara e inicia sesión en ella.','Comprueba que la imagen se vea ahí.','Instala Warden y escribe las mismas cuentas en Configuración, Cuentas.','Espera la primera carga: tarda más porque mide la calidad de cada cámara.'],
   dudas=[('Una cámara no da imagen','En Configuración, Estado, toca Reiniciar. Si dice «Sin respuesta», la cámara está apagada o sin Wi-Fi.'),
    ('¿Puedo abrirlo en dos equipos a la vez?','Mejor no. Las cámaras aceptan pocas conexiones: cierra Warden en uno antes de abrirlo en otro.'),
-   ('¿Sirve con cualquier cámara?','No. Funciona con modelos concretos y hoy es de uso personal; no se distribuye al público.')],
+   ('¿Sirve con cualquier cámara?','No. Funciona con modelos concretos y es de uso familiar: en Android se instala solo con el PIN que te dé quien te invitó.')],
   necesita=['Windows 11, o Android','Cámaras compatibles y sus cuentas']),
  'piggy': dict(
   idea='Anota tus gastos en segundos y sabe cuánto debes pagar en cada tarjeta, y cuándo. Piggy entiende los ciclos de facturación y te avisa antes de cada vencimiento.',
