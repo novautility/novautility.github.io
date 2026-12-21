@@ -21,7 +21,7 @@
     "size": 30546427
   },
   "warden": {
-    "version": "0.2.51",
+    "version": "0.2.52",
     "paquete": "warden-indice.bin"
   }
 }
