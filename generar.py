@@ -59,7 +59,7 @@ APPS = {
     'warden': dict(n='Warden', c='#E0A82E', d='Windows · Android', que='Cámaras de seguridad de distintos fabricantes, reunidas en una sola pantalla.', p=[
         ('Qué guarda', ['Sus ajustes, y las fotos y grabaciones que tú hagas, en tu propio equipo. Las claves de las cámaras se guardan cifradas.']),
         ('Con quién se comunica', ['Con tus cámaras, directamente o mediante el servicio de cada fabricante, que tiene su propia política de privacidad. NOVA no recibe el video, el sonido ni las claves.',
-            'En Android, el Instalador de Warden se comunica con la página de NOVA, alojada en GitHub, para descargar el paquete cifrado de Warden y saber si hay una versión nueva. El PIN no sale del celular; como con cualquier página, GitHub ve la dirección IP desde la que se descarga.'])]),
+            'En Android, Warden consulta la página de NOVA, alojada en GitHub, para saber si hay una versión nueva, y el Instalador de Warden la usa para descargar el paquete cifrado. El PIN no sale del celular; como con cualquier página, GitHub ve la dirección IP desde la que se descarga.'])]),
     'piggy': dict(n='Piggy', c='#46BF8D', d='Android', que='Registro de gastos y seguimiento de tarjetas de crédito: ciclos de facturación, fechas de pago y recordatorios. Puede guardar una copia de respaldo en tu propio Google Drive.', p=[
         ('Qué guarda', ['Tus movimientos, tarjetas, recordatorios y fotos, cifrados y solo en tu celular.']),
         *GOOGLE,
