@@ -150,6 +150,15 @@ for id, a in APPS.items():
         f'Abre el archivo {APK[id]}. Si Android lo pide, permite que tu navegador instale aplicaciones y vuelve atrás.',
         'Toca Instalar. Android puede mostrar un aviso porque la aplicación no viene de Google Play.',
         f'{a["n"]} avisa al abrir cuando hay una versión nueva: toca Actualizar y confirma. También puedes descargar el archivo otra vez e instalarlo encima, sin desinstalar. Tus datos se conservan.']))
+    # 21-dic (Diego): the installer's way, with every notice Android shows on the way.
+    if id in INSTALADOR: sec.append(pasos('Cómo instalarlo en Android', [
+        'En tu celular, abre esta página y toca «Descargar el Instalador de Warden».',
+        'Si Chrome avisa que el archivo puede ser dañino, toca «Descargar de todos modos». Es un aviso general para las apps que se bajan fuera de Google Play.',
+        f'Abre {INSTALADOR[id]} desde el aviso de descarga o desde la app Descargas (Mis archivos). Si Android lo pide, permite que tu navegador instale aplicaciones y vuelve atrás.',
+        'Si Google Play Protect pregunta, toca «Más detalles» y luego «Instalar sin analizar». No toques «Cómo funciona Play Protect»: cancela la instalación.',
+        'Android muestra «Preparando la app…» por unos segundos: espera, no hace falta tocar nada.',
+        'En el instalador escribe el PIN que te dieron y toca «Instalar». El instalador sigue solo; en cada app, confirma con «Instalar».',
+        'Al final toca «Permitir» para que Android deje trabajar a las apps con la pantalla apagada, y luego «Abrir Warden».']))
     if 'inicio' in g: sec.append(pasos('Primeros pasos', g['inicio']))
     sec.append('    <h2>Preguntas frecuentes</h2>\n' + '\n'.join(f'    <details><summary>{q}</summary><p>{r}</p></details>' for q, r in g['dudas']))
     sec.append('    <h2>Qué necesitas</h2>\n    <ul class="need">' + ''.join(f'<li>{x}</li>' for x in g['necesita']) + '</ul>')
