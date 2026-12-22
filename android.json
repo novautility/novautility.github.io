@@ -21,13 +21,13 @@
     "size": 30546427
   },
   "warden": {
-    "version": "0.2.57",
-    "paquete": "warden-indice.bin",
+    "version": "0.3.0",
+    "paquete": "warden-apps.bin",
     "huellas": {
-      "com.view.ppcs": "1dff4a2f7786e31baabf36e3d0989a18934971727de36dfe63ba7355bdaeefa8",
-      "com.yoosee": "a2a8fb75c2cc8003d7ad2dff081b59126cd0024d9f6d78b9337413b8bc24c642",
-      "pe.nova.ezviz": "dd7b0fa95f2fd85aeb95904cfb43b95c9460ea38ce3e18a2cb4c439b63496baf",
-      "pe.nova.warden": "485b0cf925fc1fe328f6d0a149c8066e5191e630a57dcebc6beeccd9302c2ba7"
+      "com.view.ppcs": "b92f26c86cb08727e4f6ff3e7032a2f809ab751b6253359a1e74e56a32a9766a",
+      "com.yoosee": "28e1ab3aa1cade548cf6aa3f48fe3c0173270192b721fa6c6461e4776a97c2de",
+      "pe.nova.ezviz": "579d2cb75051dd56caf4b5e2f28e2fedaf3de95767f9cf7210e54011d67126a6",
+      "pe.nova.warden": "963600ad32f9226cd5223b83003ced09eb1cc52ec92f8e7478b48372bc5b5f8a"
     }
   }
 }

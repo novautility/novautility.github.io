@@ -8,14 +8,16 @@ from pathlib import Path
 from guias import GUIAS
 
 FECHA = '16 de diciembre de 2026'
+FECHAS = {'warden': '21 de diciembre de 2026'}  # las que cambiaron después
 AQUI = Path(__file__).parent
 CONTACTO = 'https://github.com/novautility/novautility.github.io/issues'
 
 # Apps de celular que cualquiera puede bajar (Diego, 16-dic). Enlace fijo: publicar.ps1 reemplaza el archivo en cada version.
 APK = {'keybit': 'Keybit.apk', 'piggy': 'Piggy.apk'}
 DESCARGA = 'https://github.com/novautility/novautility.github.io/releases/download/android/'
-# Apps that install from an encrypted package with a PIN (Diego, 20-dic): the button gives the installer.
-INSTALADOR = {'warden': 'Instalador-Warden.apk'}
+# Warden (Diego, 21-dic: una sola app): its APK and its package are public and empty: no
+# account, camera nor setting. Each person's accounts bring their cameras.
+INSTALADOR = {'warden': 'Warden.apk'}
 # La version del boton sale del catalogo: publicar.ps1 corre este archivo despues de cada APK publico.
 VERSION = {i: j['android']['version'] for i, j in json.loads((AQUI.parent / 'Repositorio' / 'catalogo.json').read_text(encoding='utf-8-sig'))['apps'].items() if i in APK}
 
@@ -57,9 +59,11 @@ APPS = {
         ('Qué guarda', ['Solo sus ajustes, un registro técnico y la última prueba de micrófono que hagas, en tu PC.']),
         ('Con quién se comunica', ['Con nadie. Sonora no usa internet.'])]),
     'warden': dict(n='Warden', c='#E0A82E', d='Windows · Android', que='Cámaras de seguridad de distintos fabricantes, reunidas en una sola pantalla.', p=[
-        ('Qué guarda', ['Sus ajustes, y las fotos y grabaciones que tú hagas, en tu propio equipo. Las claves de las cámaras se guardan cifradas.']),
+        ('Qué guarda', ['Sus ajustes, y las fotos y grabaciones que tú hagas, en tu propio equipo.',
+            'En Windows, las claves de las cámaras se guardan cifradas. En Android, Warden pasa tus cuentas a cada app de cámaras para entrar y no las guarda.',
+            'En Android guarda también la última imagen de cada cámara, en su carpeta privada y fuera de las copias de respaldo, para mostrarla mientras carga la imagen en vivo. Cada una reemplaza a la anterior.']),
         ('Con quién se comunica', ['Con tus cámaras, directamente o mediante el servicio de cada fabricante, que tiene su propia política de privacidad. NOVA no recibe el video, el sonido ni las claves.',
-            'En Android, Warden consulta la página de NOVA, alojada en GitHub, para saber si hay una versión nueva, y el Instalador de Warden la usa para descargar el paquete cifrado. El PIN no sale del celular; como con cualquier página, GitHub ve la dirección IP desde la que se descarga.'])]),
+            'En Android, Warden consulta la página de NOVA, alojada en GitHub, para saber si hay una versión nueva y para descargar las apps de cámaras. No envía datos tuyos; como con cualquier página, GitHub ve la dirección IP desde la que se descarga.'])]),
     'piggy': dict(n='Piggy', c='#46BF8D', d='Android', que='Registro de gastos y seguimiento de tarjetas de crédito: ciclos de facturación, fechas de pago y recordatorios. Puede guardar una copia de respaldo en tu propio Google Drive.', p=[
         ('Qué guarda', ['Tus movimientos, tarjetas, recordatorios y fotos, cifrados y solo en tu celular.']),
         *GOOGLE,
@@ -137,8 +141,7 @@ for id, a in APPS.items():
     if id in APK:
         sec.append(f'''    <div class="get"><a class="btn" href="{DESCARGA}{APK[id]}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>Descargar {a["n"]} {VERSION[id]}</a><span>Archivo APK para Android 9 o superior, 64 bits</span></div>''')
     if id in INSTALADOR:
-        # Warden (Diego, 20-dic): only for people with the PIN; the package itself is encrypted.
-        sec.append(f'''    <div class="get"><a class="btn" href="{DESCARGA}{INSTALADOR[id]}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>Descargar el Instalador de Warden</a><span>Solo para Android 10 o superior, 64 bits.</span></div>''')
+        sec.append(f'''    <div class="get"><a class="btn" href="{DESCARGA}{INSTALADOR[id]}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>Descargar Warden</a><span>Solo para Android 10 o superior, 64 bits.</span></div>''')
     for img, pie, w, h in g.get('img', []):
         sec.append(f'    <figure><img src="../img/{img}" width="{w}" height="{h}" alt="{pie}"><figcaption>{pie}</figcaption></figure>')
     sec.append('    <h2>Qué puedes hacer</h2>\n    <div class="grid">\n' + '\n'.join(f'      <div class="card"><h3>{t}</h3><p>{x}</p></div>' for t, x in g['hace']) + '\n    </div>')
@@ -152,20 +155,21 @@ for id, a in APPS.items():
         f'{a["n"]} avisa al abrir cuando hay una versión nueva: toca Actualizar y confirma. También puedes descargar el archivo otra vez e instalarlo encima, sin desinstalar. Tus datos se conservan.']))
     # 21-dic (Diego): the installer's way, with every notice Android shows on the way.
     if id in INSTALADOR: sec.append(pasos('Cómo instalarlo en Android', [
-        'En tu celular, abre esta página y toca «Descargar el Instalador de Warden».',
+        'En tu celular, abre esta página y toca «Descargar Warden».',
         'Si Chrome avisa que el archivo puede ser dañino, toca «Descargar de todos modos». Es un aviso general para las apps que se bajan fuera de Google Play.',
         f'Abre {INSTALADOR[id]} desde el aviso de descarga o desde la app Descargas (Mis archivos). Si Android lo pide, permite que tu navegador instale aplicaciones y vuelve atrás.',
         'Si Google Play Protect pregunta, toca «Más detalles» y luego «Instalar sin analizar». No toques «Cómo funciona Play Protect»: cancela la instalación.',
         'Android muestra «Preparando la app…» por unos segundos: espera, no hace falta tocar nada.',
-        'En el instalador escribe el PIN que te dieron y toca «Instalar». El instalador sigue solo; en cada app, confirma con «Instalar».',
-        'Al final toca «Permitir» para que Android deje trabajar a las apps con la pantalla apagada, y luego «Abrir Warden».']))
+        'Abre Warden, lee los términos y toca «Acepto».',
+        'Escribe tus cuentas de Yoosee y EZVIZ una sola vez. Warden entra por ti en cada app y no las guarda.',
+        'Da los permisos que pide y confirma cada app con «Instalar». Después Warden muestra las cámaras de tus cuentas, con el nombre que tienen en ellas.']))
     if 'inicio' in g: sec.append(pasos('Primeros pasos', g['inicio']))
     sec.append('    <h2>Preguntas frecuentes</h2>\n' + '\n'.join(f'    <details><summary>{q}</summary><p>{r}</p></details>' for q, r in g['dudas']))
     sec.append('    <h2>Qué necesitas</h2>\n    <ul class="need">' + ''.join(f'<li>{x}</li>' for x in g['necesita']) + '</ul>')
     sec.append(f'    <h2>Tus datos</h2>\n    <p>{a["n"]} no tiene registro, publicidad ni seguimiento, y NOVA no recibe tus datos. El detalle está en la <a href="privacidad/">política de privacidad</a>.</p>')
     pagina(id, a, a['n'], a['d'] + dev, '\n'.join(sec), id)
     partes = '\n'.join(f'    <h2>{f(t)}</h2>\n' + '\n'.join(f'    <p>{f(x)}</p>' for x in ps) for t, ps in a['p'])
-    pagina(id, a, f"Privacidad de {a['n']}", f'Vigente desde el {FECHA}', f'''    <p class="lead">NOVA no tiene servidores propios y no recibe tus datos.</p>
+    pagina(id, a, f"Privacidad de {a['n']}", f'Vigente desde el {FECHAS.get(id, FECHA)}', f'''    <p class="lead">NOVA no tiene servidores propios y no recibe tus datos.</p>
 {partes}
     <h2>Cambios y contacto</h2>
     <p>Si esta política cambia, la versión nueva se publica en esta página con su fecha. Consultas: <a href="{CONTACTO}">página de NOVA en GitHub</a> (es pública: no escribas ahí datos personales).</p>
