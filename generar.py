@@ -8,7 +8,7 @@ from pathlib import Path
 from guias import GUIAS
 
 FECHA = '16 de diciembre de 2026'
-FECHAS = {'warden': '21 de diciembre de 2026'}  # las que cambiaron después
+FECHAS = {'warden': '22 de diciembre de 2026'}  # las que cambiaron después
 AQUI = Path(__file__).parent
 CONTACTO = 'https://github.com/novautility/novautility.github.io/issues'
 
@@ -60,7 +60,7 @@ APPS = {
         ('Con quién se comunica', ['Con nadie. Sonora no usa internet.'])]),
     'warden': dict(n='Warden', c='#E0A82E', d='Windows · Android', que='Cámaras de seguridad de distintos fabricantes, reunidas en una sola pantalla.', p=[
         ('Qué guarda', ['Sus ajustes, y las fotos y grabaciones que tú hagas, en tu propio equipo.',
-            'En Windows, las claves de las cámaras se guardan cifradas. En Android, Warden pasa tus cuentas a cada app de cámaras para entrar y no las guarda.',
+            'En Windows, las claves de las cámaras se guardan cifradas. En Android, Warden guarda cifradas en tu celular las cuentas y los datos de cámara que escribes, para entrar por ti en cada app de cámaras y para que puedas verlos y cambiarlos. Solo los recibe la app a la que corresponden.',
             'En Android guarda también la última imagen de cada cámara, en su carpeta privada y fuera de las copias de respaldo, para mostrarla mientras carga la imagen en vivo. Cada una reemplaza a la anterior.']),
         ('Con quién se comunica', ['Con tus cámaras, directamente o mediante el servicio de cada fabricante, que tiene su propia política de privacidad. NOVA no recibe el video, el sonido ni las claves.',
             'En Android, Warden consulta la página de NOVA, alojada en GitHub, para saber si hay una versión nueva y para descargar las apps de cámaras. No envía datos tuyos; como con cualquier página, GitHub ve la dirección IP desde la que se descarga.'])]),
@@ -161,7 +161,7 @@ for id, a in APPS.items():
         'Si Google Play Protect pregunta, toca «Más detalles» y luego «Instalar sin analizar». No toques «Cómo funciona Play Protect»: cancela la instalación.',
         'Android muestra «Preparando la app…» por unos segundos: espera, no hace falta tocar nada.',
         'Abre Warden, lee los términos y toca «Acepto».',
-        'Escribe tus cuentas de Yoosee y EZVIZ una sola vez. Warden entra por ti en cada app y no las guarda.',
+        'Escribe una sola vez tus cuentas de Yoosee y EZVIZ y los datos de tu cámara de LookCam. Warden entra por ti en cada app y los guarda cifrados en tu celular.',
         'Da los permisos que pide y confirma cada app con «Instalar». Después Warden muestra las cámaras de tus cuentas, con el nombre que tienen en ellas.']))
     if 'inicio' in g: sec.append(pasos('Primeros pasos', g['inicio']))
     sec.append('    <h2>Preguntas frecuentes</h2>\n' + '\n'.join(f'    <details><summary>{q}</summary><p>{r}</p></details>' for q, r in g['dudas']))
